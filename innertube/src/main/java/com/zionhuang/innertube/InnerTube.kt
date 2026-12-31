@@ -5,8 +5,6 @@ import com.zionhuang.innertube.models.Context
 import com.zionhuang.innertube.models.YouTubeClient
 import com.zionhuang.innertube.models.YouTubeLocale
 import com.zionhuang.innertube.models.body.*
-import com.zionhuang.innertube.utils.parseCookieString
-import com.zionhuang.innertube.utils.sha1
 import io.ktor.client.*
 import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.*
@@ -33,21 +31,12 @@ class InnerTube {
         hl = Locale.getDefault().toLanguageTag()
     )
     var visitorData: String = "CgtsZG1ySnZiQWtSbyiMjuGSBg%3D%3D"
-    var cookie: String? = null
-        set(value) {
-            field = value
-            cookieMap = if (value == null) emptyMap() else parseCookieString(value)
-        }
-    private var cookieMap = emptyMap<String, String>()
-
     var proxy: Proxy? = null
         set(value) {
             field = value
             httpClient.close()
             httpClient = createClient()
         }
-
-    var useLoginForBrowse: Boolean = false
 
     @OptIn(ExperimentalSerializationApi::class)
     private fun createClient() = HttpClient(OkHttp) {
@@ -78,7 +67,7 @@ class InnerTube {
         }
     }
 
-    private fun HttpRequestBuilder.ytClient(client: YouTubeClient, setLogin: Boolean = false) {
+    private fun HttpRequestBuilder.ytClient(client: YouTubeClient) {
         contentType(ContentType.Application.Json)
         headers {
             append("X-Goog-Api-Format-Version", "1")
@@ -87,15 +76,6 @@ class InnerTube {
             append("x-origin", "https://music.youtube.com")
             if (client.referer != null) {
                 append("Referer", client.referer)
-            }
-            if (setLogin) {
-                cookie?.let { cookie ->
-                    append("cookie", cookie)
-                    if ("SAPISID" !in cookieMap) return@let
-                    val currentTime = System.currentTimeMillis() / 1000
-                    val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} https://music.youtube.com")
-                    append("Authorization", "SAPISIDHASH ${currentTime}_${sapisidHash}")
-                }
             }
         }
         userAgent(client.userAgent)
@@ -109,7 +89,7 @@ class InnerTube {
         params: String? = null,
         continuation: String? = null,
     ) = httpClient.post("search") {
-        ytClient(client, setLogin = useLoginForBrowse)
+        ytClient(client)
         setBody(
             SearchBody(
                 context = client.toContext(locale, visitorData),
@@ -126,7 +106,7 @@ class InnerTube {
         videoId: String,
         playlistId: String?,
     ) = httpClient.post("player") {
-        ytClient(client, setLogin = true)
+        ytClient(client)
         setBody(
             PlayerBody(
                 context = client.toContext(locale, visitorData).let {
@@ -154,9 +134,8 @@ class InnerTube {
         browseId: String? = null,
         params: String? = null,
         continuation: String? = null,
-        setLogin: Boolean = false,
     ) = httpClient.post("browse") {
-        ytClient(client, setLogin = setLogin || useLoginForBrowse)
+        ytClient(client)
         setBody(
             BrowseBody(
                 context = client.toContext(locale, visitorData),
@@ -180,7 +159,7 @@ class InnerTube {
         params: String?,
         continuation: String? = null,
     ) = httpClient.post("next") {
-        ytClient(client, setLogin = true)
+        ytClient(client)
         setBody(
             NextBody(
                 context = client.toContext(locale, visitorData),
@@ -239,9 +218,4 @@ class InnerTube {
     }
 
     suspend fun getSwJsData() = httpClient.get("https://music.youtube.com/sw.js_data")
-
-    suspend fun accountMenu(client: YouTubeClient) = httpClient.post("account/account_menu") {
-        ytClient(client, setLogin = true)
-        setBody(AccountMenuBody(client.toContext(locale, visitorData)))
-    }
 }

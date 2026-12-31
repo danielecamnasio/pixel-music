@@ -13,7 +13,6 @@
     <string name="history">Historial</string>
     <string name="stats">Estadísticas</string>
     <string name="mood_and_genres">Estado de ánimo y géneros</string>
-    <string name="account">Cuenta</string>
     <string name="quick_picks">Selecciones rápidas</string>
     <string name="quick_picks_empty">Escuche canciones para generar sus selecciones rápidas</string>
     <string name="forgotten_favorites">Favoritos olvidados</string>
@@ -210,8 +209,6 @@
     <string name="small">Pequeño</string>
     <string name="big">Grande</string>
     <string name="content">Contenido</string>
-    <string name="login">Cuenta</string>
-    <string name="not_logged_in">Sesión no iniciada</string>
     <string name="content_language">Idioma de contenido predeterminado</string>
     <string name="content_country">País de contenido predeterminado</string>
     <string name="system_default">Predeterminado del sistema</string>
@@ -262,21 +259,15 @@
     <string name="backup_create_success">Copia de seguridad creada con éxito</string>
     <string name="backup_create_failed">No se ha podido crear la copia de seguridad</string>
     <string name="restore_failed">Error al restaurar la copia de seguridad</string>
-    <string name="discord_integration">Integración con Discord</string>
-    <string name="discord_information">Music utiliza la biblioteca KizzyRPC para establecer el estado de su cuenta de Discord. Esto implica el uso de la conexión Discord Gateway, lo que podría considerarse una violación de las condiciones del servicio de Discord. Sin embargo, no se conocen casos de cuentas de usuario suspendidas por este motivo. Úselo bajo su propio riesgo.\n\nMusic solo extraerá su ficha; todo lo demás se almacena localmente.</string>
     <string name="dismiss">Descartar</string>
     <string name="options">Opciones</string>
     <string name="preview">Vista previa</string>
-    <string name="login_failed">Error al acceder a la cuenta</string>
-    <string name="action_logout">Finalizar sesión</string>
-    <string name="enable_discord_rpc">Activar Rich Presence</string>
     <string name="about">Acerca de</string>
     <string name="app_version">Versión de la app</string>
     <string name="new_version_available">Nueva versión disponible</string>
     <string name="translation_models">Modelos de traducción</string>
     <string name="clear_translation_models">Borrar modelos de traducción</string>
     <string name="listen_history">Historial de reproducciones</string>
-    <string name="your_youtube_playlists">Sus listas de reproducción de YouTube</string>
     <string name="remove_all_from_library">Quitar todo de la biblioteca</string>
     <string name="search_history">Historial de búsqueda</string>
     <string name="disable_screenshot">Desactivar captura de pantalla</string>
@@ -285,7 +276,4 @@
     <string name="auto_load_more_desc">Añade automáticamente más canciones cuando llegues al final de la cola, si es posible</string>
     <string name="other_versions">Otras versiones</string>
     <string name="add_all_to_library">Añadir todo a la biblioteca</string>
-    <string name="use_login_for_browse">Utilice el inicio de sesión para ver el contenido</string>
-    <string name="use_login_for_browse_desc">Esto puede influir en el contenido que ve y, por ejemplo, muestra álbumes exclusivos si ha iniciado sesión con una cuenta Premium</string>
-    <string name="action_login">Acceder</string>
 </resources>

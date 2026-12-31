@@ -120,10 +120,8 @@
     <string name="restore_failed">ബാക്കപ്പ് പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല</string>
     <string name="about">കുറിച്ച്</string>
     <string name="app_version">അപ്ലിക്കേഷൻ പതിപ്പ്</string>
-    <string name="use_login_for_browse_desc">ഇത് നിങ്ങൾ കാണുന്ന ഉള്ളടക്കത്തെ സ്വാധീനിക്കും, ഉദാഹരണത്തിന് നിങ്ങൾ ഒരു പ്രീമിയം അക്കൗണ്ട് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്തിട്ടുണ്ടെങ്കിൽ പ്രീമിയം-മാത്രം ആൽബങ്ങൾ കാണിക്കുന്നു</string>
     <string name="forgotten_favorites">മറന്ന മധുരങ്ങള്‍</string>
     <string name="keep_listening">കേള്‍ക്കുന്നത് തുടരൂ</string>
-    <string name="your_youtube_playlists">നിങ്ങളുടെ യൂട്യൂബ് പ്ലേലിസ്റ്റുകൾ</string>
     <string name="action_remove_like_all">Like എല്ലാം നീക്കം ചെയ്യുക</string>
     <string name="player">മ്യൂസിക് പ്ലെയർ</string>
     <string name="auto_load_more_desc">സാധ്യമെങ്കിൽ, ക്യൂവിന്റെ അവസാനം എത്തുമ്പോൾ കൂടുതൽ പാട്ടുകൾ യാന്ത്രികമായി ചേർക്കുക</string>
@@ -159,7 +157,6 @@
     <string name="grid_cell_size">ഗ്രിഡ് സെൽ വലുപ്പം</string>
     <string name="small">ചെറുത്</string>
     <string name="big">വലുത്</string>
-    <string name="not_logged_in">Login ചെയ്തിട്ടില്ല</string>
     <string name="queue">ക്യൂ</string>
     <string name="auto_load_more">കൂടുതൽ പാട്ടുകൾ സ്വയമേവ ലോഡ് ചെയ്യുക</string>
     <string name="auto_skip_next_on_error">പിശക് സംഭവിക്കുമ്പോൾ അടുത്ത പാട്ടിലേക്ക് യാന്ത്രികമായി പോകുക</string>
@@ -169,7 +166,4 @@
     <string name="hide_explicit">അശ്ലീല ഉള്ളടക്കം മറയ്ക്കുക</string>
     <string name="dismiss">പിരിച്ചുവിടുക</string>
     <string name="preview">പ്രിവ്യൂ</string>
-    <string name="login_failed">Login പരാജയപ്പെട്ടു</string>
-    <string name="action_logout">Logout</string>
-    <string name="discord_information">നിങ്ങളുടെ Discord അക്കൗണ്ടിന്റെ സ്റ്റാറ്റസ് സജ്ജീകരിക്കാൻ Music KizzyRPC ലൈബ്രറി ഉപയോഗിക്കുന്നു. ഇതിൽ Discord ഗേറ്റ്‌വേ കണക്ഷൻ ഉപയോഗിക്കുന്നത് ഉൾപ്പെടുന്നു, ഇത് Discord-ന്റെ TOS-ന്റെ ലംഘനമായി കണക്കാക്കാം. എന്നിരുന്നാലും, ഈ കാരണത്താൽ ഉപയോക്തൃ അക്കൗണ്ടുകൾ താൽക്കാലികമായി നിർത്തിവച്ചതായി അറിയപ്പെടുന്ന കേസുകളൊന്നുമില്ല. നിങ്ങളുടെ സ്വന്തം ഉത്തരവാദിത്തത്തിൽ ഉപയോഗിക്കുക.\n\nMusic നിങ്ങളുടെ ടോക്കൺ മാത്രമേ എക്‌സ്‌ട്രാക്‌റ്റ് ചെയ്യുകയുള്ളൂ, മറ്റെല്ലാം പ്രാദേശികമായി സംഭരിക്കപ്പെടും.</string>
 </resources>

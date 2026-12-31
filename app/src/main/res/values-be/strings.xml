@@ -14,7 +14,6 @@
     <string name="history">Гісторыя</string>
     <string name="stats">Статыстыка</string>
     <string name="mood_and_genres">Настроі і жанры</string>
-    <string name="account">Уліковы запіс</string>
     <string name="quick_picks">Хуткі выбар</string>
     <string name="quick_picks_empty">Праслухайце якія-небудзь кампазіцыі, каб стварыць ваш хуткі выбар.</string>
     <string name="new_release_albums">Новыя рэлізы альбомаў</string>
@@ -182,7 +181,6 @@
     <string name="center">Па цэнтры</string>
     <string name="right">Па правым краі</string>
     <string name="content">Змесціва</string>
-    <string name="login">Лагін</string>
     <string name="content_language">Мова змесціва</string>
     <string name="content_country">Краіна змесціва</string>
     <string name="system_default">Прытрымлівацца сістэмнай</string>

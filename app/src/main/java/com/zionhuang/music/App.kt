@@ -3,8 +3,12 @@ package com.zionhuang.music
 import android.app.Application
 import android.os.Build
 import android.widget.Toast
+import android.webkit.CookieManager
+import android.webkit.WebStorage
 import android.widget.Toast.LENGTH_SHORT
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import coil.disk.DiskCache
@@ -14,14 +18,12 @@ import com.zionhuang.kugou.KuGou
 import com.zionhuang.music.constants.ContentCountryKey
 import com.zionhuang.music.constants.ContentLanguageKey
 import com.zionhuang.music.constants.CountryCodeToName
-import com.zionhuang.music.constants.InnerTubeCookieKey
 import com.zionhuang.music.constants.LanguageCodeToName
 import com.zionhuang.music.constants.MaxImageCacheSizeKey
 import com.zionhuang.music.constants.ProxyEnabledKey
 import com.zionhuang.music.constants.ProxyTypeKey
 import com.zionhuang.music.constants.ProxyUrlKey
 import com.zionhuang.music.constants.SYSTEM_DEFAULT
-import com.zionhuang.music.constants.UseLoginForBrowse
 import com.zionhuang.music.constants.VisitorDataKey
 import com.zionhuang.music.extensions.toEnum
 import com.zionhuang.music.extensions.toInetSocketAddress
@@ -31,6 +33,8 @@ import com.zionhuang.music.utils.reportException
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -72,9 +76,7 @@ class App : Application(), ImageLoaderFactory {
             }
         }
 
-        if (dataStore[UseLoginForBrowse] == true) {
-            YouTube.useLoginForBrowse = true
-        }
+        clearRemovedAccountData()
 
         GlobalScope.launch {
             dataStore.data
@@ -90,13 +92,33 @@ class App : Application(), ImageLoaderFactory {
                         } ?: YouTube.DEFAULT_VISITOR_DATA
                 }
         }
-        GlobalScope.launch {
-            dataStore.data
-                .map { it[InnerTubeCookieKey] }
-                .distinctUntilChanged()
-                .collect { cookie ->
-                    YouTube.cookie = cookie
-                }
+    }
+
+    // Old settings/backups may still contain credentials from the removed integrations.
+    private fun clearRemovedAccountData() {
+        val cleared = booleanPreferencesKey("removedAccountDataCleared")
+        var shouldClearWebView = false
+        runBlocking(Dispatchers.IO) {
+            dataStore.edit { settings ->
+                shouldClearWebView = settings[cleared] != true ||
+                    settings[stringPreferencesKey("innerTubeCookie")] != null ||
+                    settings[stringPreferencesKey("discordToken")] != null
+                listOf(
+                    "innerTubeCookie", "accountName", "accountEmail", "accountChannelHandle",
+                    "discordToken", "discordName", "discordUsername"
+                ).forEach { settings.remove(stringPreferencesKey(it)) }
+                listOf("useLoginForBrowse", "discordInfoDismissed_v2", "discordRPCEnable")
+                    .forEach { settings.remove(booleanPreferencesKey(it)) }
+                settings[cleared] = true
+            }
+        }
+        if (shouldClearWebView) {
+            // These sessions belong to this app, not the device's Google or Discord accounts.
+            runCatching {
+                val manager = CookieManager.getInstance()
+                manager.removeAllCookies { manager.flush() }
+                WebStorage.getInstance().deleteAllData()
+            }.onFailure { reportException(it) }
         }
     }
 

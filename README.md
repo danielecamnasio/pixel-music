@@ -21,7 +21,6 @@ An independent Android project based on [InnerTune](https://github.com/z-huang/I
 - Play songs from YT/YT Music without ads
 - Background playback
 - Search songs, videos, albums, and playlists from YouTube Music
-- Login support
 - Cache and download songs for offline playback
 - Synchronized lyrics
 - Lyrics translator
@@ -31,7 +30,6 @@ An independent Android project based on [InnerTune](https://github.com/z-huang/I
 - Dynamic theme
 - Android Auto support
 - Personalized quick picks
-- Discord Rich Presence support
 
 ## Screenshots
 

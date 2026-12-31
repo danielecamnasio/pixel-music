@@ -4,7 +4,6 @@
     <string name="history">Ajalugu</string>
     <string name="stats">Statistika</string>
     <string name="mood_and_genres">Meeleolu ja žanrid</string>
-    <string name="account">Kasutajakonto</string>
     <string name="quick_picks_empty">Kiirvalikute loomiseks kuula lugusid</string>
     <string name="forgotten_favorites">Unustatud lemmikud</string>
     <string name="new_release_albums">Uued avaldatud albumid</string>
@@ -61,7 +60,6 @@
         <item quantity="other">%d valitud</item>
     </plurals>
     <string name="quick_picks">Kiirvalikud</string>
-    <string name="your_youtube_playlists">Sinu YouTube\'i esitusloendid</string>
     <string name="keep_listening">Jätka kuulamist</string>
     <string name="similar_to">Sarnane nagu</string>
     <string name="this_week">Sel nädalal</string>
@@ -193,7 +191,6 @@
     <string name="enable_lrclib">Kasuta laulusõnade kuvamiseks teenusepakkujat LrcLib</string>
     <string name="dismiss">Loobu</string>
     <string name="preview">Eelvaade</string>
-    <string name="enable_discord_rpc">Näita oma tegevust Music rakenduses Discordi olekuteatena</string>
     <string name="sort_by_create_date">Lisamise kuupäev</string>
     <string name="sort_by_name">Nime alusel</string>
     <string name="sort_by_artist">Esitaja järgi</string>
@@ -260,8 +257,6 @@
     <string name="grid_cell_size">Ruudustiku elemendi suurus</string>
     <string name="big">Suur</string>
     <string name="content">Sisu</string>
-    <string name="login">Kasutajanimi</string>
-    <string name="not_logged_in">Pole sisselogitud</string>
     <string name="enable_kugou">Kasuta laulusõnade kuvamiseks teenusepakkujat KuGou</string>
     <string name="hide_explicit">Peida ebasobilik sisu</string>
     <string name="backup_restore">Varukoopia ja taastamine</string>
@@ -271,12 +266,5 @@
     <string name="backup_create_success">Varukoopia tegemine õnnestus</string>
     <string name="backup_create_failed">Varukoopia tegemine ei õnnestunud</string>
     <string name="restore_failed">Varukoopiast taastamine ei õnnestunud</string>
-    <string name="discord_integration">Lõiming Discordiga</string>
-    <string name="discord_information">Music kasutab Discordi kasutajakonto oleku kuvamiseks KizzyRPC teeki. See eeldab Discord Gateway ühenduse kasutamist ja seda loetakse Discordi kasutustingimuste rikkumiseks. Aga pole teada ühtegi juhust, kus kasutajakonto oleks sel põhjusel keelatud. Kasuta seda teenust omal vastutsusel.\n\nMusic kasutab ainult sinu tunnusluba, kõike muud hoitakse kohalikus seadmes.</string>
     <string name="options">Valikud</string>
-    <string name="action_logout">Logi välja</string>
-    <string name="login_failed">Sisselogimine ei õnnestunud</string>
-    <string name="use_login_for_browse">Sisu sirvimiseks logi sisse</string>
-    <string name="use_login_for_browse_desc">See võib mõjutada mis sisu sa näed, sealhulgas kui kasutad YouTube Premium-kontot, siis YouTube Premiumi jaoks mõeldud albumeid</string>
-    <string name="action_login">Logi sisse</string>
 </resources>

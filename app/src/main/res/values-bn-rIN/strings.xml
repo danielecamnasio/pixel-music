@@ -12,7 +12,6 @@
     <string name="history">ইতিহাস</string>
     <string name="stats">পরিসংখ্যান</string>
     <string name="mood_and_genres">মেজাজ এবং শৈলী</string>
-    <string name="account">অ্যাকাউন্ট</string>
     <string name="quick_picks">দ্রুত পছন্দ</string>
     <string name="quick_picks_empty">আপনার নিজের শর্টকাট তৈরি করতে কিছু টিউন শুনুন</string>
     <string name="new_release_albums">নতুন অ্যালবাম ও সিঙ্গেল</string>
@@ -155,7 +154,6 @@
     <string name="center">কেন্দ্র</string>
     <string name="right">ডান</string>
     <string name="content">কনটেন্ট</string>
-    <string name="login">সাইন ইন</string>
     <string name="content_language">ডিফল্ট কন্টেন্টের ভাষা</string>
     <string name="content_country">ডিফল্ট কনটেন্ট দেশ</string>
     <string name="system_default">সিস্টেমের ডিফল্ট</string>

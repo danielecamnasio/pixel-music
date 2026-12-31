@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="mood_and_genres">Estado de ánimo y géneros</string>
-    <string name="account">Cuenta</string>
     <string name="quick_picks">Selecciones rápidas</string>
     <string name="quick_picks_empty">Escucha canciones para generar tus selecciones rápidas</string>
     <string name="forgotten_favorites">Favoritos olvidados</string>
     <string name="keep_listening">Sigue escuchando</string>
-    <string name="your_youtube_playlists">Tus listas de reproducción de YouTube</string>
     <string name="similar_to">Similar a</string>
     <string name="new_release_albums">Nuevos álbumes de lanzamiento</string>
     <string name="media_id">ID Multimedia</string>
@@ -204,8 +202,6 @@
     <string name="small">Pequeña</string>
     <string name="big">Grande</string>
     <string name="content">Contenido</string>
-    <string name="action_logout">Cerrar sesión</string>
-    <string name="action_login">Iniciar sesión</string>
     <string name="sleep_timer">Temporizador de apagado</string>
     <string name="repeat_mode_off">Modo de repetición desactivado</string>
     <string name="appearance">Apariencia</string>
@@ -214,9 +210,6 @@
     <string name="sided">con bordes</string>
     <string name="default_">Predeterminado</string>
     <string name="grid_cell_size">Tamaño de celda de la cuadrícula</string>
-    <string name="login">Inicio</string>
-    <string name="not_logged_in">No ha iniciado sesión</string>
-    <string name="login_failed">Error al iniciar sesión</string>
     <string name="content_language">Idioma predeterminado del contenido</string>
     <string name="content_country">País predeterminado del contenido</string>
     <string name="system_default">Predeterminado del sistema</string>
@@ -261,8 +254,6 @@
     <string name="pause_search_history">Pausar el historial de búsqueda</string>
     <string name="clear_search_history">Borrar historial de búsqueda</string>
     <string name="clear_search_history_confirm">¿Estás seguro de que quieres borrar todo el historial de búsqueda?</string>
-    <string name="use_login_for_browse">Utiliza el inicio de sesión para navegar por el contenido</string>
-    <string name="use_login_for_browse_desc">Esto puede influir en el contenido que ves y, por ejemplo, muestra álbumes exclusivos para usuarios Premium si has iniciado sesión con una cuenta Premium</string>
     <string name="disable_screenshot">Desactivar captura de pantalla</string>
     <string name="disable_screenshot_desc">Cuando esta opción está activada, las capturas de pantalla y la vista de la aplicación en Recientes están desactivadas.</string>
     <string name="enable_lrclib">Activitar proveedor de letras LrcLib</string>
@@ -275,12 +266,9 @@
     <string name="backup_create_success">Copia de seguridad creada correctamente</string>
     <string name="backup_create_failed">No se pudo crear la copia de seguridad</string>
     <string name="restore_failed">No se pudo restaurar la copia de seguridad</string>
-    <string name="discord_integration">Integración con Discord</string>
-    <string name="discord_information">Music utiliza la biblioteca KizzyRPC para configurar el estado de tu cuenta de Discord. Esto implica el uso de la conexión Discord Gateway, lo que puede considerarse una violación de los Términos de servicio de Discord. Sin embargo, no se conocen casos de cuentas de usuario suspendidas por este motivo. Úsalo bajo tu propia responsabilidad.\n\nMusic solo extraerá tu token, y todo lo demás se almacena localmente.</string>
     <string name="dismiss">Desestimar</string>
     <string name="options">Opciones</string>
     <string name="preview">Vista previa</string>
-    <string name="enable_discord_rpc">Activar Presencia Enriquecida</string>
     <string name="about">Sobre</string>
     <string name="app_version">Versión de la aplicación</string>
     <string name="new_version_available">Nueva versión disponible</string>

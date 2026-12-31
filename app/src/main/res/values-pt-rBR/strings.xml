@@ -13,7 +13,6 @@
     <string name="history">Histórico</string>
     <string name="stats">Estatísticas</string>
     <string name="mood_and_genres">Momentos e Gêneros</string>
-    <string name="account">Conta</string>
     <string name="quick_picks">Escolhas rápidas</string>
     <string name="quick_picks_empty">Escute mais músicas para gerar suas escolhas rápidas</string>
     <string name="new_release_albums">Novos álbuns lançados</string>
@@ -180,7 +179,6 @@
     <string name="center">Centro</string>
     <string name="right">Direita</string>
     <string name="content">Conteúdo</string>
-    <string name="login">Conectar-se</string>
     <string name="content_language">Idioma padrão do conteúdo</string>
     <string name="content_country">País padrão do conteúdo</string>
     <string name="system_default">Padrão do sistema</string>
@@ -238,22 +236,15 @@
     <string name="add_anyway">Adicionar mesmo assim</string>
     <string name="duplicates_description_single">Esta música já está na sua lista</string>
     <string name="duplicates_description_multiple">%d músicas já estão na sua lista</string>
-    <string name="discord_integration">Integração com o Discord</string>
     <string name="dismiss">Ignorar</string>
     <string name="options">Opções</string>
     <string name="preview">Prévia</string>
-    <string name="login_failed">Ocorreu algum problema ao conectar-se</string>
-    <string name="action_logout">Desconectar-se</string>
-    <string name="enable_discord_rpc">Ativar o Rich Presence</string>
-    <string name="not_logged_in">Não está conectado à uma conta</string>
-    <string name="discord_information">O Music usa a biblioteca KizzyRPC para definir o estado da sua conta do Discord. Isto envolve o uso da conexão do Discord Gateway, que pode ser considerado uma violação dos termos de serviço do Discord. Porém, não houve nenhum relato de usuários sendo banidos por esta razão. Use por sua própria conta e risco.\n\nO Music extrairá somente o seu token, e todo o resto é armazenado localmente.</string>
     <string name="sided">Ao lado</string>
     <string name="hide_explicit">Ocultar conteúdo explícito</string>
     <string name="player_text_alignment">Alinhamento do texto do tocador</string>
     <string name="player_slider_style">Estilo do controle deslizante do tocador</string>
     <string name="default_">Padrão</string>
     <string name="squiggly">Cobrinha</string>
-    <string name="your_youtube_playlists">Suas listas do YouTube</string>
     <string name="action_like_all">Favoritar tudo</string>
     <string name="action_remove_like_all">Remover todos os favoritos</string>
     <string name="grid_cell_size">Tamanho da célula da grade</string>
@@ -285,7 +276,4 @@
     <string name="library_playlist_empty">Suas listas aparecerão aqui</string>
     <string name="theme">Tema</string>
     <string name="remove_all_from_library">Remover tudo da biblioteca</string>
-    <string name="use_login_for_browse">Usar a conta para a navegação de conteúdo</string>
-    <string name="use_login_for_browse_desc">Isto pode influenciar em que conteúdo você vê, e se você tiver Premium por exemplo, verá álbuns que só estão disponíveis com Premium</string>
-    <string name="action_login">Conectar-se</string>
 </resources>

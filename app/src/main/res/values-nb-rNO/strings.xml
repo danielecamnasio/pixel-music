@@ -13,7 +13,6 @@
     <string name="mood_and_genres">Stemning og sjangrer</string>
     <string name="quick_picks">Hurtigvalg</string>
     <string name="quick_picks_empty">Hør på sanger for å generere hurtigvalgene dine</string>
-    <string name="your_youtube_playlists">YouTube-spillelistene dine</string>
     <string name="similar_to">Ligner på</string>
     <string name="new_release_albums">Nylig slupne album</string>
     <string name="today">I dag</string>
@@ -131,8 +130,6 @@
     <string name="grid_cell_size">Rutenettscellestørrelse</string>
     <string name="small">Liten</string>
     <string name="content">Innhold</string>
-    <string name="login">Logg inn</string>
-    <string name="not_logged_in">Ikke innlogget</string>
     <string name="content_language">Forvalginnholdspråk</string>
     <string name="system_default">Systemforvalg</string>
     <string name="enable_proxy">Slå på mellomtjener</string>
@@ -164,11 +161,8 @@
     <string name="enable_lrclib">Slå på LrcLib-sangteksttilbyder</string>
     <string name="enable_kugou">Slå på KuGou-sangteksttilbyder</string>
     <string name="action_backup">Sikkerhetskopier</string>
-    <string name="discord_integration">Discord-integrasjon</string>
     <string name="dismiss">Avvis</string>
     <string name="options">Innstillinger</string>
-    <string name="login_failed">Innlogging mislyktes</string>
-    <string name="enable_discord_rpc">Slå på rik tilstedeværelse</string>
     <string name="app_version">Programversjon</string>
     <string name="new_version_available">Ny versjon tilgjengelig</string>
     <string name="translation_models">Oversettingsmodeller</string>
@@ -186,7 +180,6 @@
         <item quantity="other">%d minutt</item>
     </plurals>
     <string name="artists">Artister</string>
-    <string name="account">Konto</string>
     <string name="no_results_found">Ingen treff funnet</string>
     <string name="library_song_empty">Bibliotekssanger dukker opp her</string>
     <string name="library_artist_empty">Biblioteksartister dukker opp her</string>
@@ -272,8 +265,6 @@
     <string name="restore_failed">Kunne ikke utføre gjenoppretting</string>
     <string name="action_restore">Gjenopprett</string>
     <string name="imported_playlist">Spilleliste importert</string>
-    <string name="action_logout">Logg ut</string>
-    <string name="discord_information">Music bruker KizzyRPC for å stille inn statusen på Discord-kontoen din. Dette innebærer bruk ave Discord Gateway-portneren, som kan anses som et brudd på Discords tjenestevilkår. Det finnes dog ingen kjente tilfelle av suspenderte brukerkonter på denne grunnen. Bruk på egen risiko. \n \nMusic henter bare inn symbolet ditt, og alt annet blir lagret lokalt.</string>
     <string name="preview">Forhåndsvisning</string>
     <string name="about">Om</string>
 </resources>

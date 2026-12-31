@@ -12,7 +12,6 @@
     <string name="history">Hörverlauf</string>
     <string name="stats">Statistiken</string>
     <string name="mood_and_genres">Stimmungen und Genres</string>
-    <string name="account">Konto</string>
     <string name="quick_picks">Schnellauswahl</string>
     <string name="quick_picks_empty">Höre dir Songs an, um deine Schnellauswahl zu erstellen</string>
     <string name="new_release_albums">Neu veröffentlichte Alben</string>
@@ -170,7 +169,6 @@
     <string name="center">Mitte</string>
     <string name="right">Rechts</string>
     <string name="content">Inhalt</string>
-    <string name="login">Anmeldung</string>
     <string name="content_language">Standard-Inhaltssprache</string>
     <string name="content_country">Standard-Inhaltsland</string>
     <string name="system_default">System-Standard</string>
@@ -223,7 +221,6 @@
     <string name="action_remove_like_all">Alle „Mag ich“ entfernen</string>
     <string name="default_">Standard</string>
     <string name="auto_load_more">Automatisch mehr Songs laden</string>
-    <string name="action_logout">Abmelden</string>
     <string name="theme">Thema</string>
     <string name="other_versions">Andere Versionen</string>
     <string name="stop_music_on_task_clear">Musik stoppen wenn die App aus dem Hintergrund gelöscht wird</string>
@@ -231,7 +228,6 @@
     <string name="add_all_to_library">Alle zur Bibliothek hinzufügen</string>
     <string name="similar_to">Ähnlich wie</string>
     <string name="listen_history">Hörverlauf</string>
-    <string name="not_logged_in">Nicht angemeldet</string>
     <string name="remove_from_queue">Aus Warteschlange entfernen</string>
     <string name="duplicates">Duplikate</string>
     <string name="auto_skip_next_on_error">Automatisch zum nächsten Song springen, wenn ein Fehler auftritt</string>
@@ -243,13 +239,11 @@
     <string name="add_anyway">Trotzdem hinzufügen</string>
     <string name="player_slider_style">Stil des Player-Schiebereglers</string>
     <string name="duplicates_description_multiple">%d Songs sind bereits in deiner Playlist</string>
-    <string name="enable_discord_rpc">Statusanzeige aktivieren</string>
     <string name="auto_skip_next_on_error_desc">Sorge für ein kontinuierliches Wiedergabeerlebnis</string>
     <string name="dismiss">Ablehnen</string>
     <string name="player_text_alignment">Ausrichtung des Player-textes</string>
     <string name="disable_screenshot">Screenshots deaktivieren</string>
     <string name="small">Klein</string>
-    <string name="login_failed">Anmeldung fehlgeschlagen</string>
     <string name="queue">Warteschlange</string>
     <string name="skip_duplicates">Duplikate überspringen</string>
     <string name="remove_from_playlist">Aus Playlist entfernen</string>
@@ -257,16 +251,13 @@
     <string name="options">Optionen</string>
     <string name="big">Groß</string>
     <string name="keep_listening">Weiterhören</string>
-    <string name="your_youtube_playlists">Deine Youtube-Playlists</string>
     <string name="library_playlist_empty">Deine Playlists werden hier angezeigt</string>
     <string name="disable_screenshot_desc">Wenn diese Option aktiviert ist, sind Screenshots und die App-Ansicht in „Zuletzt gesehen“ deaktiviert.</string>
-    <string name="discord_information">Music verwendet die KizzyRPC-Bibliothek, um den Status deines Discord-Kontos zu setzen. Dazu wird die Discord-Gateway-Verbindung verwendet, was als Verstoß gegen die AGB von Discord angesehen werden kann. Es sind jedoch keine Fälle bekannt, in denen Benutzerkonten aus diesem Grund gesperrt wurden. Die Verwendung erfolgt auf eigene Gefahr.\n\nMusic extrahiert nur dein Token, alles andere wird lokal gespeichert.</string>
     <string name="squiggly">Schnörkelig</string>
     <string name="grid_cell_size">Größe der Rasterzellen</string>
     <string name="search_history">Suchverlauf</string>
     <string name="enable_lrclib">LrcLib-Songtext-Anbieter aktivieren</string>
     <string name="hide_explicit">Explizite Inhalte ausblenden</string>
-    <string name="discord_integration">Discord-Integration</string>
     <string name="library_song_empty">Songs aus der Bibliothek werden hier angezeigt</string>
     <string name="remove_download_playlist_confirm">Möchtest du wirklich alle Songs der Playlist „%s“ aus dem Speicher für heruntergeladene Songs entfernen?</string>
     <string name="delete_playlist_confirm">Möchtest du die Playlist „%s“ wirklich löschen?</string>
@@ -276,7 +267,4 @@
     <string name="persistent_queue_desc">Wiederherstellung der letzten Warteschlange beim Starten der App</string>
     <string name="auto_load_more_desc">Automatisches Hinzufügen weiterer Songs, wenn das Ende der Warteschlange erreicht ist, sofern möglich</string>
     <string name="filter_bookmarked">Lesezeichen</string>
-    <string name="use_login_for_browse">Anmeldung zum Durchsuchen von Inhalten verwenden</string>
-    <string name="use_login_for_browse_desc">Dies kann Einfluss darauf haben, welche Inhalte du siehst und zeigt zum Beispiel nur Premium-Alben an, wenn Sie mit einem Premium-Konto angemeldet sind</string>
-    <string name="action_login">Anmelden</string>
 </resources>

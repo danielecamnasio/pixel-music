@@ -11,7 +11,6 @@
     <string name="history">Riwayat</string>
     <string name="stats">Statistik</string>
     <string name="mood_and_genres">Suasana Hati dan Genre</string>
-    <string name="account">Akun</string>
     <string name="quick_picks">Pilihan cepat</string>
     <string name="quick_picks_empty">Dengarkan lagu untuk menghasilkan pilihan cepat Anda</string>
     <string name="new_release_albums">Album yang baru dirilis</string>
@@ -162,7 +161,6 @@
     <string name="center">Tengah</string>
     <string name="right">Kanan</string>
     <string name="content">Konten</string>
-    <string name="login">Masuk</string>
     <string name="content_language">Bahasa konten bawaan</string>
     <string name="content_country">Negara konten bawaan</string>
     <string name="system_default">Bawaan sistem</string>
@@ -213,7 +211,6 @@
     <string name="clear_translation_models">Hapus model penerjemahan</string>
     <string name="forgotten_favorites">Favorit yang terlupakan</string>
     <string name="keep_listening">Tetap mendengarkan</string>
-    <string name="your_youtube_playlists">Daftar putar Youtube Anda</string>
     <string name="similar_to">Serupa dengan</string>
     <string name="other_versions">Versi lainnya</string>
     <string name="add_all_to_library">Tambahkan semua ke pustaka</string>
@@ -232,9 +229,7 @@
     <string name="auto_skip_next_on_error">Lewati otomatis ke lagu berikutnya ketika terjadi kesalahan</string>
     <string name="sided">Samping</string>
     <string name="options">Pilihan</string>
-    <string name="login_failed">Gagal masuk</string>
     <string name="add_anyway">Tambahkan saja</string>
-    <string name="action_logout">Keluar</string>
     <string name="misc">Lainnya</string>
     <string name="tempo_and_pitch">Kecepatan dan Nada</string>
     <string name="duplicates">Duplikat</string>
@@ -253,7 +248,6 @@
     <string name="small">Kecil</string>
     <string name="big">Besar</string>
     <string name="auto_load_more">Memuat lebih banyak lagu secara otomatis</string>
-    <string name="not_logged_in">Tidak masuk</string>
     <string name="auto_load_more_desc">Otomatis menambahkan lebih banyak lagu ketika akhir antrean tercapai, jika memungkinkan</string>
     <string name="auto_skip_next_on_error_desc">Memastikan pengalaman pemutaran Anda yang berkesinambungan</string>
     <string name="stop_music_on_task_clear">Hentikan musik saat menghapus tugas</string>
@@ -262,12 +256,6 @@
     <string name="disable_screenshot">Nonaktifkan tangkapan layar</string>
     <string name="disable_screenshot_desc">Ketika pilihan ini diaktifkan, tangkapan layar dan tampilan aplikasi di Terkini dinonaktifkan.</string>
     <string name="enable_lrclib">Aktifkan penyedia lirik LrcLib</string>
-    <string name="discord_integration">Integrasi Discord</string>
-    <string name="discord_information">Music menggunakan pustaka KizzyRPC untuk mengatur status akun Discord Anda. Hal ini melibatkan penggunaan sambungan Discord Gateway, yang dapat dianggap sebagai pelanggaran TOS Discord. Namun, tidak ada kasus yang diketahui tentang akun pengguna yang ditangguhkan karena alasan ini. Gunakan dengan risiko Anda sendiri.\n\nMusic hanya akan mengekstrak token Anda, dan yang lainnya disimpan secara lokal.</string>
     <string name="dismiss">Singkirkan</string>
     <string name="preview">Pratinjau</string>
-    <string name="enable_discord_rpc">Aktifkan Rich Presence</string>
-    <string name="use_login_for_browse">Masuk untuk menjelajahi konten</string>
-    <string name="use_login_for_browse_desc">Hal ini dapat memengaruhi konten yang Anda lihat dan misalnya menampilkan album khusus premium jika Anda masuk dengan akun Premium</string>
-    <string name="action_login">Masuk</string>
 </resources>

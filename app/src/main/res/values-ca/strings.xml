@@ -11,11 +11,9 @@
     <string name="artists">Artistes</string>
     <string name="playlists">Llistes de reproducció</string>
     <string name="mood_and_genres">Estats d’ànim i gèneres</string>
-    <string name="account">Compte</string>
     <string name="quick_picks">Selecció ràpida</string>
     <string name="quick_picks_empty">Escolta cançons per generar la teva selecció ràpida</string>
     <string name="keep_listening">Continua escoltant</string>
-    <string name="your_youtube_playlists">Llistes de reproducció de YouTube</string>
     <string name="similar_to">Similar a</string>
     <string name="new_release_albums">Nous llançaments d’àlbums</string>
     <string name="yesterday">Ahir</string>
@@ -177,11 +175,8 @@
     <string name="squiggly">Ondulat</string>
     <string name="default_open_tab">Pestanya oberta per defecte</string>
     <string name="content">Contingut</string>
-    <string name="action_logout">Finalitza la sessió</string>
     <string name="small">Petita</string>
     <string name="big">Gran</string>
-    <string name="action_login">Inicia la sessió</string>
-    <string name="login">Compte</string>
     <string name="content_language">Llengua per defecte del contingut</string>
     <string name="content_country">País per defecte del contingut</string>
     <string name="system_default">Valor per defecte del sistema</string>
@@ -216,7 +211,6 @@
     <string name="imported_playlist">Llista importada</string>
     <string name="hide_explicit">Amaga el contingut explícit</string>
     <string name="backup_restore">Còpia de seguretat i restauració</string>
-    <string name="discord_integration">Integració amb el Discord</string>
     <string name="options">Opcions</string>
     <string name="backup_create_failed">No s’ha pogut crear la còpia de seguretat</string>
     <string name="restore_failed">No s’ha pogut restaurar la còpia de seguretat</string>
@@ -260,8 +254,6 @@
     <string name="player_slider_style">Estil del lliscador del reproductor</string>
     <string name="misc">Miscel·lània</string>
     <string name="grid_cell_size">Mida de les caselles</string>
-    <string name="not_logged_in">Sessió no iniciada</string>
-    <string name="login_failed">Inici de sessió fallit</string>
     <string name="restart_to_take_effect">Reincieu perquè els canvis tinguin efecte</string>
     <string name="persistent_queue_desc">Recupera la última cua de reproducció quan reinicieu l\'aplicació</string>
     <string name="auto_load_more_desc">Afegiu més cançons automàticament quan s\'arribi al final de la cua de reproducció, si és possible</string>

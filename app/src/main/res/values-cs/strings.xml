@@ -13,7 +13,6 @@
     <string name="history">Historie</string>
     <string name="stats">Statistiky</string>
     <string name="mood_and_genres">Nálada a žánry</string>
-    <string name="account">Účet</string>
     <string name="quick_picks">Rychlý výběr</string>
     <string name="quick_picks_empty">Pro vytvoření rychlého výběru si nejprve poslechněte pár skladeb</string>
     <string name="new_release_albums">Nově vydaná alba</string>
@@ -180,7 +179,6 @@
     <string name="center">Uprostřed</string>
     <string name="right">Vpravo</string>
     <string name="content">Obsah</string>
-    <string name="login">Přihlásit se</string>
     <string name="content_language">Výchozí jazyk obsahu</string>
     <string name="content_country">Výchozí země obsahu</string>
     <string name="system_default">Podle systému</string>
@@ -230,7 +228,6 @@
     <string name="translation_models">Modely překladů</string>
     <string name="clear_translation_models">Vymazat modely překladů</string>
     <string name="remove_from_playlist">Odstranit z playlistu</string>
-    <string name="discord_integration">Integrace Discordu</string>
     <string name="squiggly">Klikatá</string>
     <string name="duplicates_description_single">Skladba se již nachází ve vašem playlistu</string>
     <string name="keep_listening">Poslouchejte dál</string>
@@ -253,7 +250,6 @@
     <string name="other_versions">Další verze</string>
     <string name="queue">Fronta</string>
     <string name="forgotten_favorites">Zapomenuté oblíbené</string>
-    <string name="your_youtube_playlists">Vaše YouTube playlisty</string>
     <string name="library_artist_empty">Zde se zobrazí umělci v knihovně</string>
     <string name="library_album_empty">Zde se zobrazí alba v knihovně</string>
     <string name="library_playlist_empty">Zde se zobrazí vaše playlisty</string>
@@ -265,7 +261,6 @@
     <string name="duplicates_description_multiple">%d skladeb se již nachází ve vašem playlistu</string>
     <string name="action_like_all">Oblíbit vše</string>
     <string name="action_remove_like_all">Odstranit všechny oblíbené</string>
-    <string name="not_logged_in">Nejste přihlášeni</string>
     <string name="persistent_queue_desc">Obnovit poslední frontu po spuštění aplikace</string>
     <string name="auto_load_more_desc">Automaticky přidat více skladeb po dosažení konce fronty, pokud je to možné</string>
     <string name="auto_skip_next_on_error">Automaticky přejít na další sklabdu při výskytu chyby</string>
@@ -277,15 +272,8 @@
     <string name="hide_explicit">Skrýt explicitní obsah</string>
     <string name="options">Možnosti</string>
     <string name="preview">Náhled</string>
-    <string name="login_failed">Přihlášení selhalo</string>
     <string name="delete_playlist_confirm">Opravdu chcete odstranit playlist „%s“?</string>
     <string name="default_">Výchozí</string>
     <string name="theme">Motiv</string>
     <string name="player_text_alignment">Zarovnání textu přehrávače</string>
-    <string name="discord_information">Music používá knihovnu KizzyRPC, aby mohl nastavit váš stav na Discordu. Tato funkce zahrnuje připojení k bráně Discord, což může být považováno za porušení podmínek společnosti Discord. Neexistují nicméně žádné známé případy uzamčení účtu z tohoto důvodu. Používejte na vlastní nebezpečí. \n \nMusic pouze extrahuje váš token, vše ostatní je uloženo lokálně.</string>
-    <string name="enable_discord_rpc">Povolit stav na Discordu</string>
-    <string name="action_logout">Odhlásit se</string>
-    <string name="use_login_for_browse">Použít účet pro procházení obsahu</string>
-    <string name="use_login_for_browse_desc">Může ovlivnit obsah, který se vám zobrazí – při přihlášení například mohou být zobrazena například alba, která jsou dostupná pouze s Premium účtem</string>
-    <string name="action_login">Přihlásit se</string>
 </resources>

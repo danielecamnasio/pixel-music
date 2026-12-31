@@ -12,7 +12,6 @@
     <string name="history">ਅਤੀਤ</string>
     <string name="stats">ਅੰਕੜੇ</string>
     <string name="mood_and_genres">ਮੂਡ ਅਤੇ ਸ਼ੈਲੀ</string>
-    <string name="account">ਖਾਤਾ</string>
     <string name="quick_picks">ਉਂਗਲਾਂ ਤੇ ਚੁਣੇ ਗੀਤ</string>
     <string name="quick_picks_empty">ਉਂਗਲਾਂ ਤੇ ਚੁਣੇ ਗੀਤ ਪਾਉਣ ਲਈ ਗੀਤ ਸੁਣਨੇ ਆਰੰਭ ਕਰੋ</string>
     <string name="new_release_albums">ਨਵੀਆਂ ਜਾਰੀ ਐਲਬਮਾਂ</string>
@@ -171,7 +170,6 @@
     <string name="center">ਵਿਚਕਾਰ</string>
     <string name="right">ਸੱਜੇ</string>
     <string name="content">ਸਮੱਗਰੀ</string>
-    <string name="login">ਲਾਗ-ਇਨ</string>
     <string name="content_language">ਡੀਫ਼ਾਲਟ ਸਮੱਗਰੀ ਭਾਸ਼ਾ</string>
     <string name="content_country">ਡੀਫ਼ਾਲਟ ਸਮੱਗਰੀ ਦੇਸ਼</string>
     <string name="system_default">ਸਿਸਟਮ ਡੀਫ਼ਾਲਟ</string>
@@ -222,7 +220,6 @@
     <string name="clear_translation_models">ਅਨੁਵਾਦ ਦੇ ਮਾਡਲ ਮਿਟਾਓ</string>
     <string name="forgotten_favorites">ਭੁੱਲੇ ਹੋਏ ਮਨਪਸੰਦ ਗਾਣੇ</string>
     <string name="keep_listening">ਸੁਣਦੇ ਰਹੋ</string>
-    <string name="your_youtube_playlists">ਤੁਹਾਡੀ ਯੂਟਿਊਬ ਚਾਲ ਸੂਚੀਆਂ</string>
     <string name="similar_to">ਇਹਦੇ ਵਰਗੇ</string>
     <string name="library_song_empty">ਲਾਇਬ੍ਰੇਰੀ</string>
     <string name="library_artist_empty">ਲਾਇਬ੍ਰੇਰੀ ਗਾਇਕ ਇੱਥੇ ਦਿਖਣਗੇ</string>

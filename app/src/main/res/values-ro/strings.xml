@@ -8,12 +8,10 @@
     <string name="history">Istoric</string>
     <string name="stats">Statistici</string>
     <string name="mood_and_genres">Stare de spirit și genuri</string>
-    <string name="account">Cont</string>
     <string name="quick_picks">Alegeri rapide</string>
     <string name="quick_picks_empty">Ascultă melodii pentru a-ți genera alegerile rapide</string>
     <string name="forgotten_favorites">Preferințe uitate</string>
     <string name="keep_listening">Continuă să asculți</string>
-    <string name="your_youtube_playlists">Playlisturile tale de pe YouTube</string>
     <string name="similar_to">Similar cu</string>
     <string name="new_release_albums">Albume noi</string>
     <string name="today">Astăzi</string>
@@ -210,11 +208,6 @@
     <string name="small">Mică</string>
     <string name="big">Mare</string>
     <string name="content">Conținut</string>
-    <string name="action_logout">Deconectează-te</string>
-    <string name="action_login">Autentifică-te</string>
-    <string name="login">Autentificare</string>
-    <string name="not_logged_in">Nu ești autentificat</string>
-    <string name="login_failed">Autentificare eșuată</string>
     <string name="content_language">Limba prestabilită a conținutului</string>
     <string name="content_country">Țara prestabilită a conținutului</string>
     <string name="system_default">Prestabilită de sistem</string>
@@ -259,8 +252,6 @@
     <string name="pause_search_history">Pune pe pauză istoricul căutărilor</string>
     <string name="clear_search_history">Șterge istoricul căutărilor</string>
     <string name="clear_search_history_confirm">Sigur vrei să ștergi tot istoricul căutărilor?</string>
-    <string name="use_login_for_browse">Folosește autentificarea pentru a răsfoi conținut</string>
-    <string name="use_login_for_browse_desc">Această setare poate influența ce conținut vezi, de exemplu poate arăta albume doar pentru utilizatorii Premium dacă ești autentificat cu un cont Premium</string>
     <string name="disable_screenshot">Dezactivează capturile de ecran</string>
     <string name="disable_screenshot_desc">Când această opțiune este pornită, capturile de ecran sunt dezactivate și aplicația nu poate fi văzută în Recente.</string>
     <string name="enable_lrclib">Activează furnizorul de versuri LrcLib</string>
@@ -273,12 +264,9 @@
     <string name="backup_create_success">Backup creat cu succes</string>
     <string name="backup_create_failed">Nu s-a putut creea backup-ul</string>
     <string name="restore_failed">Nu s-a putut restaura backup-ul</string>
-    <string name="discord_integration">Integrare cu Discord</string>
-    <string name="discord_information">Music folosește biblioteca KizzyRPC pentru a-ți seta statusul contului tău de Discord. Acest lucru presupune folosirea conexiunii Discord Gateway, ceea ce ar putea fi considerată o încălcare a Termenilor serviciului Discord. Însă, nu există cazuri cunoscute de conturi de utilizator care au fost suspendate din acest motiv. Folosește pe propriul tău risc.\n\nMusic îți va extrage doar token-ul. Orice altceva este stocat local.</string>
     <string name="dismiss">Închide</string>
     <string name="options">Opțiuni</string>
     <string name="preview">Previzualizează</string>
-    <string name="enable_discord_rpc">Activează Rich Presence</string>
     <string name="about">Despre</string>
     <string name="app_version">Versiunea aplicației</string>
     <string name="new_version_available">Versiune nouă disponibilă</string>
