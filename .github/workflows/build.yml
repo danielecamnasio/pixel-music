@@ -24,6 +24,8 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
           cache: 'gradle'
+      - name: Verify response parser (offline fixtures)
+        run: ./gradlew :innertube:test --tests com.zionhuang.innertube.PlayerResponseParsingTest --stacktrace
       - name: Build FOSS debug APK
         run: ./gradlew :app:assembleFossDebug --stacktrace
       - name: Prepare APK
@@ -39,3 +41,9 @@ jobs:
           name: Music-debug
           path: dist/Music-debug.apk
           if-no-files-found: error
+      - name: Upload database schema
+        uses: actions/upload-artifact@v4
+        with:
+          name: Room-schema
+          path: app/schemas/com.zionhuang.music.db.InternalDatabase/13.json
+          if-no-files-found: warn

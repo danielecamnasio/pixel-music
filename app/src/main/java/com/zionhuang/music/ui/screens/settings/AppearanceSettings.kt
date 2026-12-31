@@ -309,7 +309,7 @@ enum class DarkMode {
 }
 
 enum class NavigationTab {
-    HOME, SONG, ARTIST, ALBUM, PLAYLIST
+    HOME, PLAYLIST, SONG, ARTIST, ALBUM
 }
 
 enum class PlayerTextAlignment {

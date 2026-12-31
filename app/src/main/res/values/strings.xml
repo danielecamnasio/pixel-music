@@ -140,6 +140,11 @@
     <string name="choose_playlist">Choose playlist</string>
     <string name="edit_playlist">Edit playlist</string>
     <string name="create_playlist">Create playlist</string>
+    <string name="playlist_cover">Playlist cover</string>
+    <string name="choose_playlist_cover">Choose cover</string>
+    <string name="change_playlist_cover">Change cover</string>
+    <string name="remove_playlist_cover">Remove cover</string>
+    <string name="playlist_cover_error">Could not open this image. Choose a different image.</string>
     <string name="playlist_name">Playlist name</string>
     <string name="error_playlist_name_empty">Playlist name cannot be empty.</string>
 
@@ -320,4 +325,10 @@
     <string name="new_version_available">New version available</string>
     <string name="translation_models">Translation Models</string>
     <string name="clear_translation_models">Clear translation models</string>
+    <string name="error_stream_access_denied">The service did not authorize playback.</string>
+    <string name="error_stream_server">The streaming service is temporarily unavailable.</string>
+    <string name="error_stream_response">The streaming service returned an incompatible response.</string>
+    <string name="error_stream_remote">Could not retrieve the stream from the service.</string>
+    <string name="backup_contents_desc">Includes settings, playlists, cover images, and ordered song references. Audio files are not included.</string>
+    <string name="restore_contents_desc">Restores playlists, their names, covers, and song references from a backup. Streams are resolved when played.</string>
 </resources>

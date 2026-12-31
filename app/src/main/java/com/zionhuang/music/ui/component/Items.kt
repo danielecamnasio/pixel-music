@@ -532,6 +532,7 @@ fun PlaylistListItem(
     thumbnailContent = {
         PlaylistThumbnail(
             thumbnails = playlist.thumbnails,
+            coverImage = playlist.playlist.coverImage,
             size = ListThumbnailSize,
             placeHolder = {
                 Icon(
@@ -561,6 +562,7 @@ fun PlaylistGridItem(
         val width = maxWidth
         PlaylistThumbnail(
             thumbnails = playlist.thumbnails,
+            coverImage = playlist.playlist.coverImage,
             size = width,
             placeHolder = {
                 Icon(
@@ -828,7 +830,16 @@ fun PlaylistThumbnail(
     size: Dp,
     placeHolder: @Composable () -> Unit,
     shape: Shape,
+    coverImage: ByteArray? = null,
 ) {
+    if (coverImage != null) {
+        PlaylistCoverImage(
+            coverImage = coverImage,
+            modifier = Modifier.size(size).clip(shape),
+            placeholder = placeHolder
+        )
+        return
+    }
     when (thumbnails.size) {
         0 -> placeHolder()
 

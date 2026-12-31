@@ -17,6 +17,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.datasource.HttpDataSource
 import com.zionhuang.music.R
 import com.zionhuang.music.playback.MusicService.Companion.ERROR_CODE_NO_STREAM
+import io.ktor.client.plugins.ResponseException
 
 @Composable
 fun PlaybackError(
@@ -27,14 +28,27 @@ fun PlaybackError(
     val detail = causes.filterIsInstance<PlaybackException>().last()
     val httpStatus = causes.filterIsInstance<HttpDataSource.InvalidResponseCodeException>()
         .firstOrNull()?.responseCode
-    val message = when (detail.errorCode) {
-        ERROR_CODE_NO_STREAM -> stringResource(R.string.error_no_stream)
-        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED -> stringResource(R.string.error_no_internet)
-        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> stringResource(R.string.error_timeout)
-        PlaybackException.ERROR_CODE_REMOTE_ERROR -> detail.message?.takeIf { detail.cause == null }
-            ?: stringResource(R.string.error_unknown)
+        ?: causes.filterIsInstance<ResponseException>().firstOrNull()?.response?.status?.value
+    val errorType = causes.lastOrNull { it !is PlaybackException }?.javaClass?.simpleName
+    val incompatibleResponse = causes.any {
+        it.javaClass.simpleName in setOf(
+            "JsonConvertException", "SerializationException", "MissingFieldException",
+            "JsonDecodingException", "NoTransformationFoundException"
+        )
+    }
+    val message = when {
+        httpStatus == 401 || httpStatus == 403 -> stringResource(R.string.error_stream_access_denied)
+        httpStatus == 429 || (httpStatus != null && httpStatus >= 500) -> stringResource(R.string.error_stream_server)
+        incompatibleResponse -> stringResource(R.string.error_stream_response)
+        detail.errorCode == ERROR_CODE_NO_STREAM -> stringResource(R.string.error_no_stream)
+        detail.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED -> stringResource(R.string.error_no_internet)
+        detail.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> stringResource(R.string.error_timeout)
+        detail.errorCode == PlaybackException.ERROR_CODE_REMOTE_ERROR -> detail.message?.takeIf { detail.cause == null }
+            ?: stringResource(R.string.error_stream_remote)
         else -> stringResource(R.string.error_unknown)
     }
+    // Only show a status or exception class, never private/signed URLs from exception messages.
+    val diagnostic = httpStatus?.let { "HTTP $it" } ?: errorType ?: detail.errorCodeName
     Row(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -51,7 +65,7 @@ fun PlaybackError(
         )
 
         Text(
-            text = "$message (${httpStatus?.let { "HTTP $it" } ?: detail.errorCodeName})",
+            text = "$message ($diagnostic)",
             style = MaterialTheme.typography.bodyMedium
         )
     }

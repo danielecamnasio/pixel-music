@@ -31,7 +31,7 @@ import com.zionhuang.music.ui.component.DefaultDialog
 import com.zionhuang.music.ui.component.ListDialog
 import com.zionhuang.music.ui.component.ListItem
 import com.zionhuang.music.ui.component.PlaylistListItem
-import com.zionhuang.music.ui.component.TextFieldDialog
+import com.zionhuang.music.ui.component.PlaylistEditorDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -115,15 +115,14 @@ fun AddToPlaylistDialog(
     }
 
     if (showCreatePlaylistDialog) {
-        TextFieldDialog(
-            icon = { Icon(painter = painterResource(R.drawable.add), contentDescription = null) },
-            title = { Text(text = stringResource(R.string.create_playlist)) },
+        PlaylistEditorDialog(
             onDismiss = { showCreatePlaylistDialog = false },
-            onDone = { playlistName ->
+            onDone = { playlistName, cover ->
                 database.query {
                     insert(
                         PlaylistEntity(
-                            name = playlistName
+                            name = playlistName,
+                            coverImage = cover
                         )
                     )
                 }

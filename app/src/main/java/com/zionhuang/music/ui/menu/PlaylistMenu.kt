@@ -21,8 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,7 +49,7 @@ import com.zionhuang.music.ui.component.DownloadGridMenu
 import com.zionhuang.music.ui.component.GridMenu
 import com.zionhuang.music.ui.component.GridMenuItem
 import com.zionhuang.music.ui.component.PlaylistListItem
-import com.zionhuang.music.ui.component.TextFieldDialog
+import com.zionhuang.music.ui.component.PlaylistEditorDialog
 import com.zionhuang.music.utils.makeTimeString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -106,18 +104,15 @@ fun PlaylistMenu(
     }
 
     if (showEditDialog) {
-        TextFieldDialog(
-            icon = { Icon(painter = painterResource(R.drawable.edit), contentDescription = null) },
-            title = { Text(text = stringResource(R.string.edit_playlist)) },
+        PlaylistEditorDialog(
+            initialName = playlist.playlist.name,
+            initialCover = playlist.playlist.coverImage,
+            isEditing = true,
             onDismiss = { showEditDialog = false },
-            initialTextFieldValue = TextFieldValue(
-                playlist.playlist.name,
-                TextRange(playlist.playlist.name.length)
-            ),
-            onDone = { name ->
+            onDone = { name, cover ->
                 onDismiss()
                 database.query {
-                    update(playlist.playlist.copy(name = name))
+                    update(playlist.playlist.copy(name = name, coverImage = cover))
                 }
             }
         )

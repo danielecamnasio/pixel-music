@@ -98,6 +98,11 @@
     <string name="choose_playlist">Scegli una playlist</string>
     <string name="edit_playlist">Modifica playlist</string>
     <string name="create_playlist">Crea playlist</string>
+    <string name="playlist_cover">Copertina della playlist</string>
+    <string name="choose_playlist_cover">Scegli copertina</string>
+    <string name="change_playlist_cover">Cambia copertina</string>
+    <string name="remove_playlist_cover">Rimuovi copertina</string>
+    <string name="playlist_cover_error">Impossibile aprire questa immagine. Scegline un’altra.</string>
     <string name="playlist_name">Nome della playlist</string>
     <string name="error_playlist_name_empty">Il nome della playlist non può essere vuoto.</string>
     <string name="edit_artist">Modifica artista</string>
@@ -276,4 +281,10 @@
     <string name="options">Opzioni</string>
     <string name="preview">Anteprima</string>
     <string name="dismiss">Ignorare</string>
+    <string name="error_stream_access_denied">Il servizio non ha autorizzato la riproduzione.</string>
+    <string name="error_stream_server">Il servizio di streaming è temporaneamente non disponibile.</string>
+    <string name="error_stream_response">Il servizio di streaming ha restituito una risposta incompatibile.</string>
+    <string name="error_stream_remote">Impossibile ottenere il flusso dal servizio.</string>
+    <string name="backup_contents_desc">Include impostazioni, playlist, copertine e riferimenti ai brani in ordine. I file audio non sono inclusi.</string>
+    <string name="restore_contents_desc">Ripristina playlist, nomi, copertine e riferimenti ai brani dal backup. I flussi vengono risolti alla riproduzione.</string>
 </resources>

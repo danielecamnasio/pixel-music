@@ -18,6 +18,6 @@ sealed class Screens(
     object Playlists : Screens(R.string.playlists, R.drawable.queue_music, "playlists")
 
     companion object {
-        val MainScreens = listOf(Home, Songs, Artists, Albums, Playlists)
+        val MainScreens = listOf(Home, Playlists, Songs, Artists, Albums)
     }
 }

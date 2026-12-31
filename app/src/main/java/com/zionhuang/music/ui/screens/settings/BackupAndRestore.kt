@@ -58,6 +58,7 @@ fun BackupAndRestore(
 
         PreferenceEntry(
             title = { Text(stringResource(R.string.action_backup)) },
+            description = stringResource(R.string.backup_contents_desc),
             icon = { Icon(painterResource(R.drawable.backup), null) },
             onClick = {
                 val formatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss")
@@ -66,6 +67,7 @@ fun BackupAndRestore(
         )
         PreferenceEntry(
             title = { Text(stringResource(R.string.action_restore)) },
+            description = stringResource(R.string.restore_contents_desc),
             icon = { Icon(painterResource(R.drawable.restore), null) },
             onClick = {
                 restoreLauncher.launch(arrayOf("application/octet-stream"))

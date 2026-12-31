@@ -62,7 +62,7 @@ import com.zionhuang.music.ui.component.LocalMenuState
 import com.zionhuang.music.ui.component.PlaylistGridItem
 import com.zionhuang.music.ui.component.PlaylistListItem
 import com.zionhuang.music.ui.component.SortHeader
-import com.zionhuang.music.ui.component.TextFieldDialog
+import com.zionhuang.music.ui.component.PlaylistEditorDialog
 import com.zionhuang.music.ui.menu.PlaylistMenu
 import com.zionhuang.music.utils.rememberEnumPreference
 import com.zionhuang.music.utils.rememberPreference
@@ -107,15 +107,14 @@ fun LibraryPlaylistsScreen(
     }
 
     if (showAddPlaylistDialog) {
-        TextFieldDialog(
-            icon = { Icon(painter = painterResource(R.drawable.add), contentDescription = null) },
-            title = { Text(text = stringResource(R.string.create_playlist)) },
+        PlaylistEditorDialog(
             onDismiss = { showAddPlaylistDialog = false },
-            onDone = { playlistName ->
+            onDone = { playlistName, cover ->
                 database.query {
                     insert(
                         PlaylistEntity(
-                            name = playlistName
+                            name = playlistName,
+                            coverImage = cover
                         )
                     )
                 }
