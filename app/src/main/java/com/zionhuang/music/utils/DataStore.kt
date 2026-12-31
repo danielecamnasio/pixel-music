@@ -3,9 +3,12 @@ package com.zionhuang.music.utils
 import android.content.Context
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.datastore.core.DataMigration
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.zionhuang.music.extensions.toEnum
 import kotlinx.coroutines.Dispatchers
@@ -16,7 +19,32 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlin.properties.ReadOnlyProperty
 
-val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+// Remove credentials and preferences left by the retired Discord integration on upgrade.
+private object RemoveLegacySocialPreferences : DataMigration<Preferences> {
+    private val keys = setOf(
+        "discordToken", "discordInfoDismissed_v2", "discordUsername",
+        "discordName", "discordRPCEnable"
+    )
+
+    override suspend fun shouldMigrate(currentData: Preferences): Boolean =
+        currentData.asMap().keys.any { it.name in keys }
+
+    override suspend fun migrate(currentData: Preferences): Preferences =
+        currentData.toMutablePreferences().apply {
+            remove(stringPreferencesKey("discordToken"))
+            remove(booleanPreferencesKey("discordInfoDismissed_v2"))
+            remove(stringPreferencesKey("discordUsername"))
+            remove(stringPreferencesKey("discordName"))
+            remove(booleanPreferencesKey("discordRPCEnable"))
+        }
+
+    override suspend fun cleanUp() = Unit
+}
+
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "settings",
+    produceMigrations = { listOf(RemoveLegacySocialPreferences) }
+)
 
 operator fun <T> DataStore<Preferences>.get(key: Preferences.Key<T>): T? =
     runBlocking(Dispatchers.IO) {

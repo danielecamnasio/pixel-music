@@ -48,6 +48,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
@@ -553,6 +554,8 @@ class MainActivity : ComponentActivity() {
                                 active = active,
                                 onActiveChange = onActiveChange,
                                 scrollBehavior = searchBarScrollBehavior,
+                                colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                                tonalElevation = 0.dp,
                                 placeholder = {
                                     Text(
                                         text = stringResource(
@@ -695,6 +698,8 @@ class MainActivity : ComponentActivity() {
                         )
 
                         NavigationBar(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                            tonalElevation = 0.dp,
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
                                 .offset {

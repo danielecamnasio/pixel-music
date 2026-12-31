@@ -76,6 +76,4 @@
 -dontwarn com.huaban.analysis.jieba.JiebaSegmenter
 
 # Keep Data data classes
--keep class com.my.kizzy.remote.** { <fields>; }
 # Keep Gateway data classes
--keep class com.my.kizzy.gateway.entities.** { <fields>; }

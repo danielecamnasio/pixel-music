@@ -26,8 +26,6 @@ import com.zionhuang.music.ui.screens.settings.AboutScreen
 import com.zionhuang.music.ui.screens.settings.AppearanceSettings
 import com.zionhuang.music.ui.screens.settings.BackupAndRestore
 import com.zionhuang.music.ui.screens.settings.ContentSettings
-import com.zionhuang.music.ui.screens.settings.DiscordLoginScreen
-import com.zionhuang.music.ui.screens.settings.DiscordSettings
 import com.zionhuang.music.ui.screens.settings.PlayerSettings
 import com.zionhuang.music.ui.screens.settings.PrivacySettings
 import com.zionhuang.music.ui.screens.settings.SettingsScreen
@@ -207,12 +205,6 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/backup_restore") {
         BackupAndRestore(navController, scrollBehavior)
-    }
-    composable("settings/discord") {
-        DiscordSettings(navController, scrollBehavior)
-    }
-    composable("settings/discord/login") {
-        DiscordLoginScreen(navController)
     }
     composable("settings/about") {
         AboutScreen(navController, scrollBehavior)
