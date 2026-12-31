@@ -10,7 +10,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Musica"
+rootProject.name = "Music"
 include(":app")
 include(":innertube")
 include(":kugou")

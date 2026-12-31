@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 72 72">
+  <title>Music — record and play</title>
+  <rect width="72" height="72" rx="15" fill="#FFFFFF"/>
+  <defs>
+    <clipPath id="vinyl"><path d="M36,7.5 A28.5,28.5 0 1,1 36,64.5 A28.5,28.5 0 1,1 36,7.5 Z"/></clipPath>
+    <clipPath id="label"><path d="M36,22.7 A13.3,13.3 0 1,1 36,49.3 A13.3,13.3 0 1,1 36,22.7 Z"/></clipPath>
+  </defs>
+  <path d="M36,7.5 A28.5,28.5 0 1,1 36,64.5 A28.5,28.5 0 1,1 36,7.5 Z" fill="#333537"/>
+  <path d="M3,17.5 L43,35.9 L3,54.5 Z" clip-path="url(#vinyl)" fill="#414447"/>
+  <path d="M36,12.2 A23.8,23.8 0 1,1 36,59.8 A23.8,23.8 0 1,1 36,12.2 Z" fill="none" stroke="#525457" stroke-width=".34" opacity=".53"/>
+  <path d="M36,16.5 A19.5,19.5 0 1,1 36,55.5 A19.5,19.5 0 1,1 36,16.5 Z" fill="none" stroke="#525457" stroke-width=".34" opacity=".43"/>
+  <path d="M36,22.7 A13.3,13.3 0 1,1 36,49.3 A13.3,13.3 0 1,1 36,22.7 Z" fill="#E53732"/>
+  <path d="M3,17.5 L43,35.9 L3,54.5 Z" clip-path="url(#label)" fill="#CD2D2A"/>
+  <path d="M32.0,30.2 Q32.0,29.3 32.8,29.8 L43.3,35.5 Q44.2,36.0 43.3,36.5 L32.8,42.2 Q32.0,42.7 32.0,41.8 Z" fill="#FFFFFF"/>
+</svg>

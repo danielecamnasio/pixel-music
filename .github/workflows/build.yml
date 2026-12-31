@@ -1,8 +1,9 @@
-name: Build Musica APK
+name: Build Music APK
 on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - dev
     paths-ignore:
       - 'README.md'
@@ -30,11 +31,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp app/build/outputs/apk/foss/debug/app-foss-debug.apk dist/Musica-debug.apk
-          sha256sum dist/Musica-debug.apk
-      - name: Upload Musica APK
+          cp app/build/outputs/apk/foss/debug/app-foss-debug.apk dist/Music-debug.apk
+          sha256sum dist/Music-debug.apk
+      - name: Upload Music APK
         uses: actions/upload-artifact@v4
         with:
-          name: Musica-debug
-          path: dist/Musica-debug.apk
+          name: Music-debug
+          path: dist/Music-debug.apk
           if-no-files-found: error

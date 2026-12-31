@@ -58,7 +58,7 @@ fun AboutScreen(
         Spacer(Modifier.height(4.dp))
 
         Image(
-            painter = painterResource(R.drawable.musica_app_icon),
+            painter = painterResource(R.drawable.music_app_icon),
             contentDescription = null,
             modifier = Modifier.size(96.dp)
         )
@@ -132,7 +132,7 @@ fun AboutScreen(
 
         Row {
             IconButton(
-                onClick = { uriHandler.openUri("https://github.com/z-huang/InnerTune") }
+                onClick = { uriHandler.openUri("https://github.com/danielecamnasio/pixel-music") }
             ) {
                 Icon(
                     painter = painterResource(R.drawable.github),

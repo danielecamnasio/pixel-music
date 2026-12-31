@@ -1,8 +1,8 @@
-# InnerTune
+# Music
 
-<img src="https://raw.githubusercontent.com/z-huang/InnerTune/dev/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" height="72">
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" height="72">
 
-A Material 3 YouTube Music client for Android
+An independent Android project based on [InnerTune](https://github.com/z-huang/InnerTune) by Zion Huang. Music is not affiliated with Google or YouTube.
 
 [![Latest release](https://img.shields.io/github/v/release/z-huang/InnerTune?include_prereleases)](https://github.com/z-huang/music/releases)
 [![License](https://img.shields.io/github/license/z-huang/InnerTune)](https://www.gnu.org/licenses/gpl-3.0)
