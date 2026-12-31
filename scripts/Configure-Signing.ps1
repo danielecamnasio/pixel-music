@@ -11,11 +11,29 @@ $ErrorActionPreference = "Stop"
 if ($Repository -notmatch '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$') {
     throw "Invalid repository name."
 }
-$gh = (Get-Command gh -ErrorAction Stop).Source
-$keytool = (Get-Command keytool -ErrorAction Stop).Source
+$ghCommand = Get-Command gh -ErrorAction SilentlyContinue
+if (-not $ghCommand) {
+    throw "GitHub CLI is not installed. Run: winget install --id GitHub.cli ; then reopen PowerShell."
+}
+$keytoolCommand = Get-Command keytool -ErrorAction SilentlyContinue
+if (-not $keytoolCommand -and $env:JAVA_HOME) {
+    $candidate = Join-Path $env:JAVA_HOME "bin\keytool.exe"
+    if (Test-Path -LiteralPath $candidate) { $keytoolCommand = Get-Command $candidate }
+}
+if (-not $keytoolCommand) {
+    throw "A JDK with keytool is required. Install JDK 17 or later and reopen PowerShell."
+}
+$gh = $ghCommand.Source
+$keytool = $keytoolCommand.Source
 $KeystorePath = [System.IO.Path]::GetFullPath($KeystorePath)
-& $gh auth status --hostname github.com 2>$null
-if ($LASTEXITCODE -ne 0) {
+try {
+    $ErrorActionPreference = "Continue"
+    & $gh auth status --hostname github.com 2>$null
+    $authenticated = $LASTEXITCODE -eq 0
+} finally {
+    $ErrorActionPreference = "Stop"
+}
+if (-not $authenticated) {
     & $gh auth login --hostname github.com --web
     if ($LASTEXITCODE -ne 0) { throw "GitHub sign-in did not complete." }
 }
@@ -23,7 +41,10 @@ if ($LASTEXITCODE -ne 0) {
 $existing = & $gh secret list --repo $Repository --json name --jq '.[].name'
 if ($LASTEXITCODE -ne 0) { throw "Cannot read repository secret names." }
 if ($existing -contains "MUSIC_SIGNING_KEYSTORE_B64") {
-    throw "Signing is already configured. Do not replace an existing key; use the existing signing setup."
+    Write-Host "Signing is already configured. No key will be replaced." -ForegroundColor Green
+    & $gh workflow run build.yml --repo $Repository --ref main
+    if ($LASTEXITCODE -ne 0) { throw "Could not start the build. Open GitHub Actions and use Run workflow." }
+    return
 }
 
 function Reveal-SecureString([Security.SecureString]$Value) {
@@ -80,7 +101,12 @@ try {
 
     Write-Host "Permanent signing configured successfully." -ForegroundColor Green
     Write-Host "Keep the original keystore and its password safe: $KeystorePath"
-    Write-Host "Start a new Build Music APK workflow from GitHub Actions."
+    & $gh workflow run build.yml --repo $Repository --ref main
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "Signing is configured, but the build could not be started. Use Run workflow on GitHub Actions."
+    } else {
+        Write-Host "Build started: https://github.com/$Repository/actions/workflows/build.yml" -ForegroundColor Green
+    }
 } finally {
     Remove-Item Env:PIXEL_MUSIC_SETUP_STORE_PASSWORD -ErrorAction SilentlyContinue
     Remove-Item Env:PIXEL_MUSIC_SETUP_KEY_PASSWORD -ErrorAction SilentlyContinue

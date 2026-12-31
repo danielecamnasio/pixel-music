@@ -4,13 +4,13 @@ Music keeps the existing Android application ID and uses a dedicated permanent p
 
 ## One-time setup on Windows
 
-Install [GitHub CLI](https://cli.github.com/) and a JDK (17 or later). Open PowerShell in the repository and run:
+Install [GitHub CLI](https://cli.github.com/) and a JDK (17 or later). Download this script to your computer and open PowerShell in the download folder (or use the repository copy):
 
 ```powershell
-powershell -NoProfile -File .\scripts\Configure-Signing.ps1
+.\Configure-Signing.ps1
 ```
 
-The script generates a PKCS12 keystore in the user's home folder if it does not exist, asks for a password privately, and stores the necessary values in the repository's encrypted GitHub Actions secrets. If using a previously created keystore, pass `-KeystorePath`, `-KeyAlias` and `-StoreType`. It refuses to overwrite an already configured key. Preserve the keystore and password securely; do not commit them.
+The script generates a PKCS12 keystore in the user's home folder if it does not exist, asks for a password privately, and stores the necessary values in the repository's encrypted GitHub Actions secrets. If using a previously created keystore, pass `-KeystorePath`, `-KeyAlias` and `-StoreType`. It refuses to overwrite an already configured key. Preserve the keystore and password securely; do not commit them. After setting the secrets, the script automatically starts the build on main.
 
 ## GitHub Actions secrets
 
