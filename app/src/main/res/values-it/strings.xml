@@ -24,7 +24,7 @@
     <string name="most_played_artists">Artisti più ascoltati</string>
     <string name="most_played_albums">Album più ascoltati</string>
     <string name="search">Cerca</string>
-    <string name="search_yt_music">Cerca su YouTube Music…</string>
+    <string name="search_yt_music">Cerca in Music…</string>
     <string name="search_library">Cerca nella libreria…</string>
     <string name="filter_library">Libreria</string>
     <string name="filter_liked">Piaciuti</string>
@@ -288,11 +288,14 @@
     <string name="backup_contents_desc">Include impostazioni, playlist, copertine e riferimenti ai brani in ordine. I file audio non sono inclusi.</string>
     <string name="restore_contents_desc">Ripristina playlist, nomi, copertine e riferimenti ai brani dal backup. I flussi vengono risolti alla riproduzione.</string>
     <string name="error_stream_bad_request">Il servizio di streaming ha rifiutato la richiesta di riproduzione.</string>
-    <string name="open_official_music">Apri in YouTube Music</string>
-    <string name="error_official_music_required">Questo brano si riproduce con il player ufficiale di YouTube Music.</string>
-    <string name="embedded_music_title">YouTube</string>
+    <string name="open_official_music">Apri in Music</string>
+    <string name="error_official_music_required">Questo brano richiede il player online.</string>
+    <string name="embedded_music_title">Music</string>
+    <string name="online_catalog_source">Catalogo online: YouTube</string>
+    <string name="search_summary_loading">Caricamento degli altri risultati…</string>
+    <string name="search_summary_failed">Impossibile recuperare tutti i risultati.</string>
     <string name="embedded_music_back">Indietro</string>
-    <string name="official_music_open_failed">Impossibile aprire YouTube Music.</string>
-    <string name="download_in_official_music">Download in YouTube Music</string>
-    <string name="official_music_queue">Gestisci la coda di riproduzione in YouTube Music. Puoi continuare a salvare i brani nelle playlist di Music.</string>
+    <string name="official_music_open_failed">Impossibile aprire il player online.</string>
+    <string name="download_in_official_music">Download non disponibile</string>
+    <string name="official_music_queue">La coda dei brani online è gestita dal player. Puoi comunque salvare i brani nelle playlist di Music.</string>
 </resources>

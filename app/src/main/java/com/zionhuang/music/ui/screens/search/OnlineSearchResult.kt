@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -26,6 +28,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.zionhuang.innertube.YouTube.SearchFilter.Companion.FILTER_ALBUM
@@ -76,6 +79,9 @@ fun OnlineSearchResult(
 
     val searchFilter by viewModel.filter.collectAsState()
     val searchSummary = viewModel.summaryPage
+    val summaryPreview = viewModel.viewStateMap[FILTER_SONG.value]?.items.orEmpty().take(6)
+    val summaryLoading = viewModel.summaryLoading
+    val summaryFailed = viewModel.summaryFailed
     val itemsPage by remember(searchFilter) {
         derivedStateOf {
             searchFilter?.value?.let {
@@ -165,7 +171,37 @@ fun OnlineSearchResult(
             .add(WindowInsets(top = SearchFilterHeight))
             .asPaddingValues()
     ) {
+        item(key = "online_catalog_source") {
+            Text(
+                text = stringResource(R.string.online_catalog_source),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelMedium,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+            )
+        }
         if (searchFilter == null) {
+            if (searchSummary == null && summaryPreview.isNotEmpty()) {
+                item(key = "preview_title") {
+                    NavigationTitle(stringResource(R.string.filter_songs))
+                }
+                items(
+                    items = summaryPreview,
+                    key = { "preview/${it.id}" },
+                    itemContent = ytItemContent
+                )
+            }
+            if (searchSummary == null && (summaryFailed || (summaryLoading && summaryPreview.isNotEmpty()))) {
+                item(key = "summary_status") {
+                    Text(
+                        text = stringResource(
+                            if (summaryFailed) R.string.search_summary_failed else R.string.search_summary_loading
+                        ),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                    )
+                }
+            }
             searchSummary?.summaries?.forEach { summary ->
                 item {
                     NavigationTitle(summary.title)
@@ -215,7 +251,8 @@ fun OnlineSearchResult(
             }
         }
 
-        if (searchFilter == null && searchSummary == null || searchFilter != null && itemsPage == null) {
+        if ((searchFilter == null && searchSummary == null && summaryLoading && summaryPreview.isEmpty()) ||
+            (searchFilter != null && itemsPage == null)) {
             item {
                 ShimmerHost {
                     repeat(8) {

@@ -52,12 +52,6 @@ fun NavGraphBuilder.navigationBuilder(
     composable(Screens.Playlists.route) {
         LibraryPlaylistsScreen(navController)
     }
-    composable("history") {
-        HistoryScreen(navController)
-    }
-    composable("stats") {
-        StatsScreen(navController)
-    }
     composable("mood_and_genres") {
         MoodAndGenresScreen(navController, scrollBehavior)
     }

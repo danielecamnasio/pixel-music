@@ -35,7 +35,7 @@
 
     <!-- Search -->
     <string name="search">Search</string>
-    <string name="search_yt_music">Search YouTube Music…</string>
+    <string name="search_yt_music">Search Music…</string>
     <string name="search_library">Search library…</string>
     <string name="filter_library">Library</string>
     <string name="filter_liked">Liked</string>
@@ -332,11 +332,14 @@
     <string name="backup_contents_desc">Includes settings, playlists, cover images, and ordered song references. Audio files are not included.</string>
     <string name="restore_contents_desc">Restores playlists, their names, covers, and song references from a backup. Streams are resolved when played.</string>
     <string name="error_stream_bad_request">The streaming service rejected the playback request.</string>
-    <string name="open_official_music">Open in YouTube Music</string>
-    <string name="error_official_music_required">This track is played in the official YouTube Music player.</string>
-    <string name="embedded_music_title">YouTube</string>
+    <string name="open_official_music">Open in Music</string>
+    <string name="error_official_music_required">This track requires the online player.</string>
+    <string name="embedded_music_title">Music</string>
+    <string name="online_catalog_source">Online catalog: YouTube</string>
+    <string name="search_summary_loading">Loading more results…</string>
+    <string name="search_summary_failed">Could not retrieve all results.</string>
     <string name="embedded_music_back">Back</string>
-    <string name="official_music_open_failed">No app could open YouTube Music.</string>
-    <string name="download_in_official_music">Downloads in YouTube Music</string>
-    <string name="official_music_queue">Manage the playback queue in YouTube Music. You can still save tracks in your Music playlists.</string>
+    <string name="official_music_open_failed">Could not open the online player.</string>
+    <string name="download_in_official_music">Download unavailable</string>
+    <string name="official_music_queue">The online player manages its own playback queue. You can still save tracks in your Music playlists.</string>
 </resources>
