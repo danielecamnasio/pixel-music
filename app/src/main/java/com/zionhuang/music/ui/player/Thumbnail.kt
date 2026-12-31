@@ -24,7 +24,6 @@ import coil.compose.AsyncImage
 import com.zionhuang.music.LocalPlayerConnection
 import com.zionhuang.music.constants.PlayerHorizontalPadding
 import com.zionhuang.music.constants.ShowLyricsKey
-import com.zionhuang.music.constants.ThumbnailCornerRadius
 import com.zionhuang.music.ui.component.Lyrics
 import com.zionhuang.music.utils.rememberPreference
 
@@ -68,7 +67,7 @@ fun Thumbnail(
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(ThumbnailCornerRadius * 2))
+                        .clip(RoundedCornerShape(24.dp))
                         .pointerInput(Unit) {
                             detectTapGestures(
                                 onDoubleTap = { offset ->

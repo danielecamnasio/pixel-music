@@ -48,6 +48,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
@@ -75,6 +76,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -695,6 +697,8 @@ class MainActivity : ComponentActivity() {
                         )
 
                         NavigationBar(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            tonalElevation = 0.dp,
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
                                 .offset {
@@ -709,10 +713,19 @@ class MainActivity : ComponentActivity() {
                                         )
                                     }
                                 }
+                                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                         ) {
                             navigationItems.fastForEach { screen ->
+                                val selected = navBackStackEntry?.destination?.hierarchy?.any { it.route == screen.route } == true
                                 NavigationBarItem(
-                                    selected = navBackStackEntry?.destination?.hierarchy?.any { it.route == screen.route } == true,
+                                    selected = selected,
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    ),
                                     icon = {
                                         Icon(
                                             painter = painterResource(screen.iconId),
@@ -722,6 +735,7 @@ class MainActivity : ComponentActivity() {
                                     label = {
                                         Text(
                                             text = stringResource(screen.titleId),
+                                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
