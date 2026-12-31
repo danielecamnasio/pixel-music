@@ -149,7 +149,7 @@ fun BottomSheetPlayer(
     BottomSheet(
         state = state,
         modifier = modifier,
-        backgroundColor = backgroundColor,
+        backgroundColor = if (state.isCollapsed) Color.Transparent else backgroundColor,
         onDismiss = {
             playerConnection.player.stop()
             playerConnection.player.clearMediaItems()
@@ -158,6 +158,10 @@ fun BottomSheetPlayer(
             MiniPlayer(
                 position = position,
                 duration = duration,
+                onQueueClick = {
+                    state.expandSoft()
+                    queueSheetState.expandSoft()
+                },
             )
         }
     ) {

@@ -49,6 +49,7 @@ import com.zionhuang.music.models.MediaMetadata
 fun MiniPlayer(
     position: Long,
     duration: Long,
+    onQueueClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
@@ -56,6 +57,7 @@ fun MiniPlayer(
     val playbackState by playerConnection.playbackState.collectAsState()
     val error by playerConnection.error.collectAsState()
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
+    val canSkipPrevious by playerConnection.canSkipPrevious.collectAsState()
     val canSkipNext by playerConnection.canSkipNext.collectAsState()
 
     Box(
@@ -63,9 +65,12 @@ fun MiniPlayer(
             .fillMaxWidth()
             .height(MiniPlayerHeight)
             .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
     ) {
         LinearProgressIndicator(
-            progress = { (position.toFloat() / duration).coerceIn(0f, 1f) },
+            progress = { if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(3.dp)
@@ -73,9 +78,9 @@ fun MiniPlayer(
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = modifier
+            modifier = Modifier
                 .fillMaxSize()
-                .padding(end = 6.dp),
+                .padding(end = 2.dp),
         ) {
             Box(Modifier.weight(1f)) {
                 mediaMetadata?.let {
@@ -88,6 +93,15 @@ fun MiniPlayer(
             }
 
             IconButton(
+                enabled = canSkipPrevious,
+                onClick = playerConnection::seekToPrevious,
+                modifier = Modifier.size(40.dp)
+            ) {
+                Icon(painterResource(R.drawable.skip_previous), androidx.compose.ui.res.stringResource(R.string.musica_previous), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+            }
+
+            IconButton(
+                modifier = Modifier.size(40.dp),
                 onClick = {
                     if (playbackState == Player.STATE_ENDED) {
                         playerConnection.player.seekTo(0, 0)
@@ -99,18 +113,26 @@ fun MiniPlayer(
             ) {
                 Icon(
                     painter = painterResource(if (playbackState == Player.STATE_ENDED) R.drawable.replay else if (isPlaying) R.drawable.pause else R.drawable.play),
-                    contentDescription = null
+                    contentDescription = androidx.compose.ui.res.stringResource(if (isPlaying) R.string.musica_pause else R.string.play),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
 
             IconButton(
+                modifier = Modifier.size(40.dp),
                 enabled = canSkipNext,
                 onClick = playerConnection::seekToNext
             ) {
                 Icon(
                     painter = painterResource(R.drawable.skip_next),
-                    contentDescription = null
+                    contentDescription = androidx.compose.ui.res.stringResource(R.string.musica_next),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer
                 )
+            }
+
+            IconButton(onClick = onQueueClick, modifier = Modifier.size(40.dp)) {
+                Icon(painterResource(R.drawable.queue_music), androidx.compose.ui.res.stringResource(R.string.queue),
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer)
             }
         }
     }
@@ -165,7 +187,7 @@ fun MiniMediaInfo(
         ) {
             Text(
                 text = mediaMetadata.title,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -174,7 +196,7 @@ fun MiniMediaInfo(
             )
             Text(
                 text = mediaMetadata.artists.joinToString { it.name },
-                color = MaterialTheme.colorScheme.secondary,
+                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.78f),
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

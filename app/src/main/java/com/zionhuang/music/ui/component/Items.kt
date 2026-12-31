@@ -5,6 +5,8 @@ import androidx.compose.animation.expandIn
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkOut
+import androidx.compose.foundation.Image
+import android.graphics.BitmapFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -36,12 +38,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -532,6 +537,7 @@ fun PlaylistListItem(
     thumbnailContent = {
         PlaylistThumbnail(
             thumbnails = playlist.thumbnails,
+            coverImage = playlist.playlist.coverImage,
             size = ListThumbnailSize,
             placeHolder = {
                 Icon(
@@ -561,6 +567,7 @@ fun PlaylistGridItem(
         val width = maxWidth
         PlaylistThumbnail(
             thumbnails = playlist.thumbnails,
+            coverImage = playlist.playlist.coverImage,
             size = width,
             placeHolder = {
                 Icon(
@@ -828,7 +835,21 @@ fun PlaylistThumbnail(
     size: Dp,
     placeHolder: @Composable () -> Unit,
     shape: Shape,
+    coverImage: ByteArray? = null,
 ) {
+    if (coverImage != null) {
+        val bitmap by produceState<ImageBitmap?>(null, coverImage) {
+            value = null
+            value = withContext(Dispatchers.Default) {
+                BitmapFactory.decodeByteArray(coverImage, 0, coverImage.size)?.asImageBitmap()
+            }
+        }
+        bitmap?.let {
+            Image(bitmap = it, contentDescription = null, contentScale = ContentScale.Crop,
+                modifier = Modifier.size(size).clip(shape))
+            return
+        }
+    }
     when (thumbnails.size) {
         0 -> placeHolder()
 

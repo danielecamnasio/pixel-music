@@ -285,4 +285,14 @@
     <string name="use_login_for_browse_desc">Ciò può influenzare il contenuto che vedi e ad esempio mostra album solo premium se hai effettuato l\'accesso con un account Premium</string>
     <string name="dismiss">Ignorare</string>
     <string name="action_login">Accedi</string>
+    <string name="musica_favorites">Preferiti</string>
+    <string name="musica_recent">Aggiunti di recente</string>
+    <string name="musica_most_played">Più riprodotti</string>
+    <string name="musica_back">Indietro</string>
+    <string name="musica_previous">Brano precedente</string>
+    <string name="musica_next">Brano successivo</string>
+    <string name="musica_pause">Pausa</string>
+    <string name="playlist_cover_choose">Scegli copertina</string>
+    <string name="playlist_cover_remove">Rimuovi copertina</string>
+    <string name="playlist_cover_error">Impossibile salvare la copertina della playlist</string>
 </resources>

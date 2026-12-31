@@ -329,4 +329,14 @@
     <string name="new_version_available">New version available</string>
     <string name="translation_models">Translation Models</string>
     <string name="clear_translation_models">Clear translation models</string>
+    <string name="musica_favorites">Favorites</string>
+    <string name="musica_recent">Recently added</string>
+    <string name="musica_most_played">Most played</string>
+    <string name="musica_back">Back</string>
+    <string name="musica_previous">Previous track</string>
+    <string name="musica_next">Next track</string>
+    <string name="musica_pause">Pause</string>
+    <string name="playlist_cover_choose">Choose cover</string>
+    <string name="playlist_cover_remove">Remove cover</string>
+    <string name="playlist_cover_error">Could not save playlist cover</string>
 </resources>

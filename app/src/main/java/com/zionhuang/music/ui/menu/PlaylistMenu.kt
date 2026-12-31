@@ -52,6 +52,7 @@ import com.zionhuang.music.ui.component.GridMenu
 import com.zionhuang.music.ui.component.GridMenuItem
 import com.zionhuang.music.ui.component.PlaylistListItem
 import com.zionhuang.music.ui.component.TextFieldDialog
+import com.zionhuang.music.ui.component.rememberPlaylistCoverEditor
 import com.zionhuang.music.utils.makeTimeString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -117,7 +118,7 @@ fun PlaylistMenu(
             onDone = { name ->
                 onDismiss()
                 database.query {
-                    update(playlist.playlist.copy(name = name))
+                    renamePlaylist(playlist.id, name)
                 }
             }
         )
@@ -218,6 +219,8 @@ fun PlaylistMenu(
 
     HorizontalDivider()
 
+    val coverEditor = rememberPlaylistCoverEditor(playlist.id, onSaved = onDismiss)
+
     GridMenu(
         contentPadding = PaddingValues(
             start = 8.dp,
@@ -261,6 +264,21 @@ fun PlaylistMenu(
             title = R.string.edit
         ) {
             showEditDialog = true
+        }
+
+        GridMenuItem(
+            icon = R.drawable.playlist_cover,
+            title = R.string.playlist_cover_choose,
+            enabled = !coverEditor.busy,
+            onClick = coverEditor.choose
+        )
+        if (playlist.playlist.coverImage != null) {
+            GridMenuItem(
+                icon = R.drawable.delete,
+                title = R.string.playlist_cover_remove,
+                enabled = !coverEditor.busy,
+                onClick = coverEditor.remove
+            )
         }
 
         DownloadGridMenu(

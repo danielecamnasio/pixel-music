@@ -2,7 +2,14 @@ package com.zionhuang.music.ui.screens.playlist
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import com.zionhuang.music.ui.component.PlaylistThumbnail
+import com.zionhuang.music.ui.component.rememberPlaylistCoverEditor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -263,7 +270,7 @@ fun LocalPlaylistScreen(
                 initialTextFieldValue = TextFieldValue(playlistEntity.name, TextRange(playlistEntity.name.length)),
                 onDone = { name ->
                     database.query {
-                        update(playlistEntity.copy(name = name))
+                        renamePlaylist(playlistEntity.id, name)
                     }
                 }
             )
@@ -315,6 +322,18 @@ fun LocalPlaylistScreen(
             contentPadding = LocalPlayerAwareWindowInsets.current.union(WindowInsets.ime).asPaddingValues(),
         ) {
             playlist?.let { playlist ->
+                if (!isSearching) {
+                    item {
+                        LocalPlaylistHeader(
+                            playlist = playlist,
+                            songs = songs,
+                            onShowEditDialog = { showEditDialog = true },
+                            onShowRemoveDownloadDialog = { showRemoveDownloadDialog = true },
+                            snackbarHostState = snackbarHostState,
+                            modifier = Modifier.animateItem()
+                        )
+                    }
+                }
                 if (playlist.songCount == 0) {
                     item {
                         EmptyPlaceholder(
@@ -324,19 +343,6 @@ fun LocalPlaylistScreen(
                         )
                     }
                 } else {
-                    if (!isSearching) {
-                        item {
-                            LocalPlaylistHeader(
-                                playlist = playlist,
-                                songs = songs,
-                                onShowEditDialog = { showEditDialog = true },
-                                onShowRemoveDownloadDialog = { showRemoveDownloadDialog = true },
-                                snackbarHostState = snackbarHostState,
-                                modifier = Modifier.animateItem()
-                            )
-                        }
-                    }
-
                     item {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -699,34 +705,42 @@ fun LocalPlaylistHeader(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (playlist.thumbnails.size == 1) {
-                AsyncImage(
-                    model = playlist.thumbnails[0],
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(AlbumThumbnailSize)
-                        .clip(RoundedCornerShape(ThumbnailCornerRadius))
+            val coverEditor = rememberPlaylistCoverEditor(playlist.id)
+            var showCoverMenu by remember { mutableStateOf(false) }
+            Box {
+                PlaylistThumbnail(
+                    thumbnails = playlist.thumbnails,
+                    coverImage = playlist.playlist.coverImage,
+                    size = AlbumThumbnailSize,
+                    shape = RoundedCornerShape(18.dp),
+                    placeHolder = {
+                        Box(
+                            Modifier.size(AlbumThumbnailSize).clip(RoundedCornerShape(18.dp))
+                                .background(MaterialTheme.colorScheme.primaryContainer),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(painterResource(R.drawable.music_note), null, Modifier.size(52.dp),
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                    }
                 )
-            } else if (playlist.thumbnails.size > 1) {
-                Box(
-                    modifier = Modifier
-                        .size(AlbumThumbnailSize)
-                        .clip(RoundedCornerShape(ThumbnailCornerRadius))
+                IconButton(
+                    onClick = { showCoverMenu = true },
+                    enabled = !coverEditor.busy,
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(5.dp)
+                        .size(38.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 ) {
-                    listOf(
-                        Alignment.TopStart,
-                        Alignment.TopEnd,
-                        Alignment.BottomStart,
-                        Alignment.BottomEnd
-                    ).fastForEachIndexed { index, alignment ->
-                        AsyncImage(
-                            model = playlist.thumbnails.getOrNull(index),
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .align(alignment)
-                                .size(AlbumThumbnailSize / 2)
+                    Icon(painterResource(R.drawable.playlist_cover), stringResource(R.string.playlist_cover_choose))
+                }
+                DropdownMenu(expanded = showCoverMenu, onDismissRequest = { showCoverMenu = false }) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.playlist_cover_choose)) },
+                        onClick = { showCoverMenu = false; coverEditor.choose() }
+                    )
+                    if (playlist.playlist.coverImage != null) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.playlist_cover_remove)) },
+                            onClick = { showCoverMenu = false; coverEditor.remove() }
                         )
                     }
                 }
@@ -795,6 +809,7 @@ fun LocalPlaylistHeader(
                         }
                     }
 
+                    if (songs.isNotEmpty()) {
                     when (downloadState) {
                         Download.STATE_COMPLETED -> {
                             IconButton(
@@ -864,11 +879,12 @@ fun LocalPlaylistHeader(
                             contentDescription = null
                         )
                     }
+                    }
                 }
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (songs.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(
                 onClick = {
                     playerConnection.playQueue(

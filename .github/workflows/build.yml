@@ -8,6 +8,7 @@ on:
       - 'README.md'
       - 'fastlane/**'
       - 'assets/**'
+      - 'app/schemas/**'
 
 permissions:
   contents: read
@@ -37,4 +38,11 @@ jobs:
         with:
           name: Musica-beta-debug
           path: dist/Musica-beta-debug.apk
+          if-no-files-found: error
+
+      - name: Export Room schema
+        uses: actions/upload-artifact@v4
+        with:
+          name: musica-room-schema
+          path: app/schemas/com.zionhuang.music.db.InternalDatabase/13.json
           if-no-files-found: error

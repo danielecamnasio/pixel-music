@@ -73,6 +73,7 @@ import com.zionhuang.music.viewmodels.LibrarySongsViewModel
 fun LibrarySongsScreen(
     navController: NavController,
     viewModel: LibrarySongsViewModel = hiltViewModel(),
+    collection: String? = null,
 ) {
     val haptic = LocalHapticFeedback.current
     val context = LocalContext.current
@@ -133,7 +134,7 @@ fun LibrarySongsScreen(
             state = lazyListState,
             contentPadding = LocalPlayerAwareWindowInsets.current.asPaddingValues()
         ) {
-            item(
+            if (collection == null) item(
                 key = "filter",
                 contentType = CONTENT_TYPE_HEADER
             ) {
@@ -156,7 +157,7 @@ fun LibrarySongsScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(horizontal = 16.dp)
                 ) {
-                    SortHeader(
+                    if (collection == null || collection == "favorites") SortHeader(
                         sortType = sortType,
                         sortDescending = sortDescending,
                         onSortTypeChange = onSortTypeChange,
@@ -211,7 +212,7 @@ fun LibrarySongsScreen(
                         song = song,
                         isActive = song.id == mediaMetadata?.id,
                         isPlaying = isPlaying,
-                        showLikedIcon = filter != SongFilter.LIKED,
+                        showLikedIcon = collection != "favorites" && filter != SongFilter.LIKED,
                         showDownloadIcon = filter != SongFilter.DOWNLOADED,
                         trailingContent = {
                             if (inSelectMode) {

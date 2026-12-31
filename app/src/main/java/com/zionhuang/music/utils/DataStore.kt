@@ -23,7 +23,8 @@ import kotlin.properties.ReadOnlyProperty
 private object RemoveLegacySocialPreferences : DataMigration<Preferences> {
     private val keys = setOf(
         "discordToken", "discordInfoDismissed_v2", "discordUsername",
-        "discordName", "discordRPCEnable"
+        "discordName", "discordRPCEnable", "innerTubeCookie", "useLoginForBrowse",
+        "accountName", "accountEmail", "accountChannelHandle"
     )
 
     override suspend fun shouldMigrate(currentData: Preferences): Boolean =
@@ -36,6 +37,11 @@ private object RemoveLegacySocialPreferences : DataMigration<Preferences> {
             remove(stringPreferencesKey("discordUsername"))
             remove(stringPreferencesKey("discordName"))
             remove(booleanPreferencesKey("discordRPCEnable"))
+            remove(stringPreferencesKey("innerTubeCookie"))
+            remove(booleanPreferencesKey("useLoginForBrowse"))
+            remove(stringPreferencesKey("accountName"))
+            remove(stringPreferencesKey("accountEmail"))
+            remove(stringPreferencesKey("accountChannelHandle"))
         }
 
     override suspend fun cleanUp() = Unit

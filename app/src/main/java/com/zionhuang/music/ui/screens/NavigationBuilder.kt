@@ -40,6 +40,17 @@ fun NavGraphBuilder.navigationBuilder(
     composable(Screens.Home.route) {
         HomeScreen(navController)
     }
+    listOf("favorites", "recent_tracks", "most_played_tracks").forEach { route ->
+        composable(
+            route = route,
+            arguments = listOf(navArgument("collection") {
+                type = NavType.StringType
+                defaultValue = route
+            })
+        ) {
+            LibrarySongsScreen(navController, collection = route)
+        }
+    }
     composable(Screens.Songs.route) {
         LibrarySongsScreen(navController)
     }
@@ -60,9 +71,6 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("mood_and_genres") {
         MoodAndGenresScreen(navController, scrollBehavior)
-    }
-    composable("account") {
-        AccountScreen(navController, scrollBehavior)
     }
     composable("new_release") {
         NewReleaseScreen(navController, scrollBehavior)
@@ -208,8 +216,5 @@ fun NavGraphBuilder.navigationBuilder(
     }
     composable("settings/about") {
         AboutScreen(navController, scrollBehavior)
-    }
-    composable("login") {
-        LoginScreen(navController)
     }
 }

@@ -11,6 +11,7 @@ sealed class Screens(
     @DrawableRes val iconId: Int,
     val route: String,
 ) {
+    object Favorites : Screens(R.string.musica_favorites, R.drawable.favorite, "favorites")
     object Home : Screens(R.string.home, R.drawable.home, "home")
     object Songs : Screens(R.string.songs, R.drawable.music_note, "songs")
     object Artists : Screens(R.string.artists, R.drawable.artist, "artists")
@@ -18,6 +19,6 @@ sealed class Screens(
     object Playlists : Screens(R.string.playlists, R.drawable.queue_music, "playlists")
 
     companion object {
-        val MainScreens = listOf(Home, Songs, Artists, Albums, Playlists)
+        val MainScreens = listOf(Favorites, Playlists, Artists, Songs, Albums, Home)
     }
 }

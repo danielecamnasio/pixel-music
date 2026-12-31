@@ -14,14 +14,12 @@ import com.zionhuang.kugou.KuGou
 import com.zionhuang.music.constants.ContentCountryKey
 import com.zionhuang.music.constants.ContentLanguageKey
 import com.zionhuang.music.constants.CountryCodeToName
-import com.zionhuang.music.constants.InnerTubeCookieKey
 import com.zionhuang.music.constants.LanguageCodeToName
 import com.zionhuang.music.constants.MaxImageCacheSizeKey
 import com.zionhuang.music.constants.ProxyEnabledKey
 import com.zionhuang.music.constants.ProxyTypeKey
 import com.zionhuang.music.constants.ProxyUrlKey
 import com.zionhuang.music.constants.SYSTEM_DEFAULT
-import com.zionhuang.music.constants.UseLoginForBrowse
 import com.zionhuang.music.constants.VisitorDataKey
 import com.zionhuang.music.extensions.toEnum
 import com.zionhuang.music.extensions.toInetSocketAddress
@@ -72,8 +70,13 @@ class App : Application(), ImageLoaderFactory {
             }
         }
 
-        if (dataStore[UseLoginForBrowse] == true) {
-            YouTube.useLoginForBrowse = true
+        // Musica does not connect Google accounts. Discard any legacy app session.
+        YouTube.cookie = null
+        YouTube.useLoginForBrowse = false
+        runCatching {
+            android.webkit.CookieManager.getInstance().removeAllCookies {
+                android.webkit.CookieManager.getInstance().flush()
+            }
         }
 
         GlobalScope.launch {
@@ -88,14 +91,6 @@ class App : Application(), ImageLoaderFactory {
                                 settings[VisitorDataKey] = newVisitorData
                             }
                         } ?: YouTube.DEFAULT_VISITOR_DATA
-                }
-        }
-        GlobalScope.launch {
-            dataStore.data
-                .map { it[InnerTubeCookieKey] }
-                .distinctUntilChanged()
-                .collect { cookie ->
-                    YouTube.cookie = cookie
                 }
         }
     }

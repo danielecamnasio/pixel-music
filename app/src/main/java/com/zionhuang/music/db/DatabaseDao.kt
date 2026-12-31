@@ -754,6 +754,12 @@ interface DatabaseDao {
     @Update
     fun update(playlist: PlaylistEntity)
 
+    @Query("UPDATE playlist SET coverImage = :cover WHERE id = :playlistId")
+    suspend fun setPlaylistCover(playlistId: String, cover: ByteArray?): Int
+
+    @Query("UPDATE playlist SET name = :name WHERE id = :playlistId")
+    fun renamePlaylist(playlistId: String, name: String)
+
     @Update
     fun update(map: PlaylistSongMap)
 

@@ -14,7 +14,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -46,8 +45,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -78,10 +75,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAny
-import androidx.compose.ui.util.fastForEach
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.net.toUri
@@ -90,7 +85,6 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
-import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -105,8 +99,6 @@ import com.zionhuang.music.constants.DefaultOpenTabKey
 import com.zionhuang.music.constants.DisableScreenshotKey
 import com.zionhuang.music.constants.DynamicThemeKey
 import com.zionhuang.music.constants.MiniPlayerHeight
-import com.zionhuang.music.constants.NavigationBarAnimationSpec
-import com.zionhuang.music.constants.NavigationBarHeight
 import com.zionhuang.music.constants.PauseSearchHistoryKey
 import com.zionhuang.music.constants.PureBlackKey
 import com.zionhuang.music.constants.SearchSource
@@ -119,6 +111,7 @@ import com.zionhuang.music.playback.DownloadUtil
 import com.zionhuang.music.playback.MusicService
 import com.zionhuang.music.playback.MusicService.MusicBinder
 import com.zionhuang.music.playback.PlayerConnection
+import com.zionhuang.music.ui.component.LibraryHeader
 import com.zionhuang.music.ui.component.BottomSheetMenu
 import com.zionhuang.music.ui.component.IconButton
 import com.zionhuang.music.ui.component.LocalMenuState
@@ -289,7 +282,7 @@ class MainActivity : ComponentActivity() {
 
                     val navigationItems = remember { Screens.MainScreens }
                     val defaultOpenTab = remember {
-                        dataStore[DefaultOpenTabKey].toEnum(defaultValue = NavigationTab.HOME)
+                        dataStore[DefaultOpenTabKey].toEnum(defaultValue = NavigationTab.PLAYLIST)
                     }
                     val tabOpenedFromShortcut = remember {
                         when (intent?.action) {
@@ -301,6 +294,9 @@ class MainActivity : ComponentActivity() {
                     }
                     val topLevelScreens = listOf(
                         Screens.Home.route,
+                        Screens.Favorites.route,
+                        "recent_tracks",
+                        "most_played_tracks",
                         Screens.Songs.route,
                         Screens.Artists.route,
                         Screens.Albums.route,
@@ -312,7 +308,7 @@ class MainActivity : ComponentActivity() {
                         mutableStateOf(TextFieldValue())
                     }
                     var active by rememberSaveable {
-                        mutableStateOf(false)
+                        mutableStateOf(intent?.action == ACTION_SEARCH)
                     }
                     val onActiveChange: (Boolean) -> Unit = { newActive ->
                         active = newActive
@@ -343,35 +339,23 @@ class MainActivity : ComponentActivity() {
                         mutableStateOf(intent?.action == ACTION_SEARCH)
                     }
 
-                    val shouldShowSearchBar = remember(active, navBackStackEntry, inSelectMode?.value) {
-                        (active ||
-                                navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route } ||
-                                navBackStackEntry?.destination?.route?.startsWith("search/") == true) &&
-                                inSelectMode?.value != true
-                    }
-                    val shouldShowNavigationBar = remember(navBackStackEntry, active) {
-                        navBackStackEntry?.destination?.route == null ||
-                                navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route } && !active
-                    }
-                    val navigationBarHeight by animateDpAsState(
-                        targetValue = if (shouldShowNavigationBar) NavigationBarHeight else 0.dp,
-                        animationSpec = NavigationBarAnimationSpec,
-                        label = ""
-                    )
-
+                    val currentRoute = navBackStackEntry?.destination?.route
+                    val isMainScreen = navigationItems.any { it.route == currentRoute }
+                    val isCollectionScreen = currentRoute == "recent_tracks" || currentRoute == "most_played_tracks"
+                    val showLibraryHeader = (isMainScreen || isCollectionScreen) && !active && inSelectMode?.value != true
+                    val shouldShowSearchBar = (active || currentRoute?.startsWith("search/") == true) && inSelectMode?.value != true
                     val playerBottomSheetState = rememberBottomSheetState(
                         dismissedBound = 0.dp,
-                        collapsedBound = bottomInset + (if (shouldShowNavigationBar) NavigationBarHeight else 0.dp) + MiniPlayerHeight,
+                        collapsedBound = bottomInset + MiniPlayerHeight,
                         expandedBound = maxHeight,
                     )
 
-                    val playerAwareWindowInsets = remember(bottomInset, shouldShowNavigationBar, playerBottomSheetState.isDismissed) {
-                        var bottom = bottomInset
-                        if (shouldShowNavigationBar) bottom += NavigationBarHeight
-                        if (!playerBottomSheetState.isDismissed) bottom += MiniPlayerHeight
+                    val playerAwareWindowInsets = remember(bottomInset, showLibraryHeader, isMainScreen, playerBottomSheetState.isDismissed, currentRoute) {
+                        val bottom = bottomInset + if (playerBottomSheetState.isDismissed) 0.dp else MiniPlayerHeight
+                        val top = if (showLibraryHeader && isMainScreen) AppBarHeight + 54.dp else AppBarHeight
                         windowsInsets
                             .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
-                            .add(WindowInsets(top = AppBarHeight, bottom = bottom))
+                            .add(WindowInsets(top = top, bottom = bottom))
                     }
 
                     val searchBarScrollBehavior = appBarScrollBehavior(
@@ -531,8 +515,9 @@ class MainActivity : ComponentActivity() {
                             },
                             modifier = Modifier
                                 .nestedScroll(
-                                    if (navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route } ||
-                                        navBackStackEntry?.destination?.route?.startsWith("search/") == true) {
+                                    if (showLibraryHeader) {
+                                        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {}
+                                    } else if (active || currentRoute?.startsWith("search/") == true) {
                                         searchBarScrollBehavior.nestedScrollConnection
                                     } else {
                                         topAppBarScrollBehavior.nestedScrollConnection
@@ -540,6 +525,34 @@ class MainActivity : ComponentActivity() {
                                 )
                         ) {
                             navigationBuilder(navController, topAppBarScrollBehavior, latestVersionName)
+                        }
+
+                        if (showLibraryHeader) {
+                            LibraryHeader(
+                                selectedRoute = currentRoute.orEmpty(),
+                                showTabs = isMainScreen,
+                                onSelect = { screen ->
+                                    if (currentRoute == screen.route) {
+                                        navBackStackEntry?.savedStateHandle?.set("scrollToTop", true)
+                                    } else {
+                                        navController.navigate(screen.route) {
+                                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                            launchSingleTop = true
+                                            restoreState = true
+                                        }
+                                    }
+                                },
+                                onSearch = {
+                                    openSearchImmediately = true
+                                    onActiveChange(true)
+                                },
+                                onSettings = { navController.navigate("settings") },
+                                onAddPlaylist = if (currentRoute == Screens.Playlists.route) {
+                                    { navBackStackEntry?.savedStateHandle?.set("createPlaylist", true) }
+                                } else null,
+                                onBack = if (isCollectionScreen) ({ navController.navigateUp() }) else null,
+                                modifier = Modifier.align(Alignment.TopCenter)
+                            )
                         }
 
                         AnimatedVisibility(
@@ -696,60 +709,6 @@ class MainActivity : ComponentActivity() {
                             state = playerBottomSheetState,
                             navController = navController
                         )
-
-                        NavigationBar(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                            tonalElevation = 0.dp,
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .offset {
-                                    if (navigationBarHeight == 0.dp) {
-                                        IntOffset(x = 0, y = (bottomInset + NavigationBarHeight).roundToPx())
-                                    } else {
-                                        val slideOffset = (bottomInset + NavigationBarHeight) * playerBottomSheetState.progress.coerceIn(0f, 1f)
-                                        val hideOffset = (bottomInset + NavigationBarHeight) * (1 - navigationBarHeight / NavigationBarHeight)
-                                        IntOffset(
-                                            x = 0,
-                                            y = (slideOffset + hideOffset).roundToPx()
-                                        )
-                                    }
-                                }
-                        ) {
-                            navigationItems.fastForEach { screen ->
-                                NavigationBarItem(
-                                    selected = navBackStackEntry?.destination?.hierarchy?.any { it.route == screen.route } == true,
-                                    icon = {
-                                        Icon(
-                                            painter = painterResource(screen.iconId),
-                                            contentDescription = null
-                                        )
-                                    },
-                                    label = {
-                                        Text(
-                                            text = stringResource(screen.titleId),
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    },
-                                    onClick = {
-                                        if (navBackStackEntry?.destination?.hierarchy?.any { it.route == screen.route } == true) {
-                                            navBackStackEntry?.savedStateHandle?.set("scrollToTop", true)
-                                            coroutineScope.launch {
-                                                searchBarScrollBehavior.state.resetHeightOffset()
-                                            }
-                                        } else {
-                                            navController.navigate(screen.route) {
-                                                popUpTo(navController.graph.startDestinationId) {
-                                                    saveState = true
-                                                }
-                                                launchSingleTop = true
-                                                restoreState = true
-                                            }
-                                        }
-                                    }
-                                )
-                            }
-                        }
 
                         BottomSheetMenu(
                             state = LocalMenuState.current,

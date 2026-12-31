@@ -21,7 +21,6 @@ A Material 3 YouTube Music client for Android
 - Play songs from YT/YT Music without ads
 - Background playback
 - Search songs, videos, albums, and playlists from YouTube Music
-- Login support
 - Cache and download songs for offline playback
 - Synchronized lyrics
 - Lyrics translator

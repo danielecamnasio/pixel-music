@@ -55,13 +55,21 @@ class LibrarySongsViewModel @Inject constructor(
     @ApplicationContext context: Context,
     database: MusicDatabase,
     downloadUtil: DownloadUtil,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
+    private val collection = savedStateHandle.get<String>("collection")
     val allSongs = context.dataStore.data
         .map {
             Triple(
-                it[SongFilterKey].toEnum(SongFilter.LIBRARY),
-                it[SongSortTypeKey].toEnum(SongSortType.CREATE_DATE),
-                (it[SongSortDescendingKey] ?: true)
+                if (collection == "favorites") SongFilter.LIKED
+                else if (collection != null) SongFilter.LIBRARY else it[SongFilterKey].toEnum(SongFilter.LIBRARY),
+                when (collection) {
+                    "recent_tracks" -> SongSortType.CREATE_DATE
+                    "most_played_tracks" -> SongSortType.PLAY_TIME
+                    else -> it[SongSortTypeKey].toEnum(SongSortType.CREATE_DATE)
+                },
+                if (collection == "recent_tracks" || collection == "most_played_tracks") true
+                else (it[SongSortDescendingKey] ?: true)
             )
         }
         .distinctUntilChanged()
@@ -89,6 +97,12 @@ class LibrarySongsViewModel @Inject constructor(
                             }.reversed(descending)
                         }
                 }
+            }
+        }.map { songs ->
+            when (collection) {
+                "recent_tracks" -> songs.take(50)
+                "most_played_tracks" -> songs.filter { it.song.totalPlayTime > 0 }.take(100)
+                else -> songs
             }
         }.stateIn(viewModelScope, SharingStarted.Lazily, null)
 }
@@ -188,9 +202,15 @@ class LibraryPlaylistsViewModel @Inject constructor(
     @ApplicationContext context: Context,
     database: MusicDatabase,
 ) : ViewModel() {
+    val recentTracks = database.songs(SongSortType.CREATE_DATE, true)
+        .map { it.take(50) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    val mostPlayedTracks = database.songs(SongSortType.PLAY_TIME, true)
+        .map { songs -> songs.filter { it.song.totalPlayTime > 0 }.take(100) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val allPlaylists = context.dataStore.data
         .map {
-            it[PlaylistSortTypeKey].toEnum(PlaylistSortType.CREATE_DATE) to (it[PlaylistSortDescendingKey] ?: true)
+            it[PlaylistSortTypeKey].toEnum(PlaylistSortType.NAME) to (it[PlaylistSortDescendingKey] ?: false)
         }
         .distinctUntilChanged()
         .flatMapLatest { (sortType, descending) ->

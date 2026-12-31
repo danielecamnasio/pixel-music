@@ -1,8 +1,20 @@
 package com.zionhuang.music.ui.screens.library
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,10 +68,13 @@ import com.zionhuang.music.constants.PlaylistSortTypeKey
 import com.zionhuang.music.constants.PlaylistViewTypeKey
 import com.zionhuang.music.constants.SmallGridThumbnailHeight
 import com.zionhuang.music.db.entities.PlaylistEntity
+import com.zionhuang.music.db.entities.Playlist
+import androidx.compose.foundation.layout.RowScope
 import com.zionhuang.music.ui.component.EmptyPlaceholder
 import com.zionhuang.music.ui.component.HideOnScrollFAB
 import com.zionhuang.music.ui.component.LocalMenuState
 import com.zionhuang.music.ui.component.PlaylistGridItem
+import com.zionhuang.music.ui.component.PlaylistThumbnail
 import com.zionhuang.music.ui.component.PlaylistListItem
 import com.zionhuang.music.ui.component.SortHeader
 import com.zionhuang.music.ui.component.TextFieldDialog
@@ -81,11 +96,13 @@ fun LibraryPlaylistsScreen(
     val coroutineScope = rememberCoroutineScope()
 
     val gridCellSize by rememberEnumPreference(GridCellSizeKey, GridCellSize.SMALL)
-    var viewType by rememberEnumPreference(PlaylistViewTypeKey, LibraryViewType.GRID)
-    val (sortType, onSortTypeChange) = rememberEnumPreference(PlaylistSortTypeKey, PlaylistSortType.CREATE_DATE)
-    val (sortDescending, onSortDescendingChange) = rememberPreference(PlaylistSortDescendingKey, true)
+    var viewType by rememberEnumPreference(PlaylistViewTypeKey, LibraryViewType.LIST)
+    val (sortType, onSortTypeChange) = rememberEnumPreference(PlaylistSortTypeKey, PlaylistSortType.NAME)
+    val (sortDescending, onSortDescendingChange) = rememberPreference(PlaylistSortDescendingKey, false)
 
     val playlists by viewModel.allPlaylists.collectAsState()
+    val recentTracks by viewModel.recentTracks.collectAsState()
+    val mostPlayedTracks by viewModel.mostPlayedTracks.collectAsState()
 
     val lazyListState = rememberLazyListState()
     val lazyGridState = rememberLazyGridState()
@@ -106,6 +123,14 @@ fun LibraryPlaylistsScreen(
         mutableStateOf(false)
     }
 
+    val createPlaylist = backStackEntry?.savedStateHandle?.getStateFlow("createPlaylist", false)?.collectAsState()
+    LaunchedEffect(createPlaylist?.value) {
+        if (createPlaylist?.value == true) {
+            showAddPlaylistDialog = true
+            backStackEntry?.savedStateHandle?.set("createPlaylist", false)
+        }
+    }
+
     if (showAddPlaylistDialog) {
         TextFieldDialog(
             icon = { Icon(painter = painterResource(R.drawable.add), contentDescription = null) },
@@ -124,6 +149,9 @@ fun LibraryPlaylistsScreen(
     }
 
     val headerContent = @Composable {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp).clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow)
+        ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 16.dp)
@@ -169,6 +197,30 @@ fun LibraryPlaylistsScreen(
                 )
             }
         }
+            LazyRow(
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item {
+                    SmartCollectionCard(
+                        title = stringResource(R.string.musica_recent),
+                        count = recentTracks.size,
+                        thumbnail = recentTracks.firstOrNull()?.thumbnailUrl,
+                        icon = R.drawable.history,
+                        onClick = { navController.navigate("recent_tracks") }
+                    )
+                }
+                item {
+                    SmartCollectionCard(
+                        title = stringResource(R.string.musica_most_played),
+                        count = mostPlayedTracks.size,
+                        thumbnail = mostPlayedTracks.firstOrNull()?.thumbnailUrl,
+                        icon = R.drawable.trending_up,
+                        onClick = { navController.navigate("most_played_tracks") }
+                    )
+                }
+            }
+        }
     }
 
     Box(
@@ -203,7 +255,7 @@ fun LibraryPlaylistsScreen(
                             key = { it.id },
                             contentType = { CONTENT_TYPE_PLAYLIST }
                         ) { playlist ->
-                            PlaylistListItem(
+                            PersonalPlaylistRow(
                                 playlist = playlist,
                                 trailingContent = {
                                     IconButton(
@@ -225,22 +277,25 @@ fun LibraryPlaylistsScreen(
                                 },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable {
-                                        navController.navigate("local_playlist/${playlist.id}")
-                                    }
+                                    .padding(horizontal = 12.dp, vertical = 3.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                    .combinedClickable(
+                                        onClick = { navController.navigate("local_playlist/${playlist.id}") },
+                                        onLongClick = {
+                                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            menuState.show {
+                                                PlaylistMenu(playlist, coroutineScope, menuState::dismiss)
+                                            }
+                                        }
+                                    )
                                     .animateItem()
                             )
                         }
                     }
                 }
 
-                HideOnScrollFAB(
-                    lazyListState = lazyListState,
-                    icon = R.drawable.add,
-                    onClick = {
-                        showAddPlaylistDialog = true
-                    }
-                )
+
             }
 
             LibraryViewType.GRID -> {
@@ -304,15 +359,86 @@ fun LibraryPlaylistsScreen(
                     }
                 }
 
-                HideOnScrollFAB(
-                    lazyListState = lazyGridState,
-                    icon = R.drawable.add,
-                    onClick = {
-                        showAddPlaylistDialog = true
-                    }
-                )
+
             }
         }
 
+    }
+}
+
+
+@Composable
+private fun SmartCollectionCard(
+    title: String,
+    count: Int,
+    thumbnail: String?,
+    icon: Int,
+    onClick: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier = Modifier.width(146.dp).clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick).background(colors.surfaceContainerHigh).padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        PlaylistThumbnail(
+            thumbnails = listOfNotNull(thumbnail),
+            size = 126.dp,
+            shape = RoundedCornerShape(14.dp),
+            placeHolder = {
+                Box(
+                    Modifier.size(126.dp).clip(RoundedCornerShape(14.dp)).background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(painterResource(icon), null, Modifier.size(44.dp), tint = colors.onPrimaryContainer)
+                }
+            }
+        )
+        Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(pluralStringResource(R.plurals.n_song, count, count), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+    }
+}
+
+
+@Composable
+private fun PersonalPlaylistRow(
+    playlist: Playlist,
+    modifier: Modifier = Modifier,
+    trailingContent: @Composable RowScope.() -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = modifier.padding(start = 11.dp, end = 3.dp, top = 9.dp, bottom = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        PlaylistThumbnail(
+            thumbnails = playlist.thumbnails,
+            coverImage = playlist.playlist.coverImage,
+            size = 58.dp,
+            shape = RoundedCornerShape(13.dp),
+            placeHolder = {
+                Box(
+                    Modifier.size(58.dp).clip(RoundedCornerShape(13.dp)).background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(painterResource(R.drawable.music_note), null, Modifier.size(28.dp),
+                        tint = colors.onPrimaryContainer)
+                }
+            }
+        )
+        Text(
+            text = playlist.playlist.name,
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            pluralStringResource(R.plurals.n_song, playlist.songCount, playlist.songCount),
+            color = colors.onSurfaceVariant,
+            style = MaterialTheme.typography.bodyMedium
+        )
+        trailingContent()
     }
 }
