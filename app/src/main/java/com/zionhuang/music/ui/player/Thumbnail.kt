@@ -25,6 +25,7 @@ import com.zionhuang.music.LocalPlayerConnection
 import com.zionhuang.music.constants.PlayerHorizontalPadding
 import com.zionhuang.music.constants.ShowLyricsKey
 import com.zionhuang.music.ui.component.Lyrics
+import com.zionhuang.music.playback.OfficialMusicLink
 import com.zionhuang.music.utils.rememberPreference
 
 @Composable
@@ -105,7 +106,10 @@ fun Thumbnail(
                     retry = {
                         playerConnection.player.prepare()
                         playerConnection.player.playWhenReady = true
-                    }
+                    },
+                    openOfficialMusic = if (OfficialMusicLink.track(mediaMetadata?.id) != null) {
+                        { playerConnection.openOfficialTrack(mediaMetadata?.id) }
+                    } else null
                 )
             }
         }

@@ -22,6 +22,6 @@ If configuring manually, use Settings → Secrets and variables → Actions. Pro
 - `MUSIC_SIGNING_KEY_ALIAS`: alias within that keystore.
 - `MUSIC_SIGNING_STORE_TYPE`: PKCS12 or JKS.
 
-Use the same key for every subsequent APK. The workflow compares the certificate embedded in the APK with the configured keystore before publishing the artifact. If secrets are missing, it compiles and tests the project but deliberately does not publish an APK signed with an unpredictable debug key.
+Use the same key for every subsequent APK. The workflow compares the certificate embedded in the APK with the configured keystore before publishing the artifact. If secrets are missing, it publishes a separate Music Test application with ID `com.danielecamnasio.pixelmusic.debug.test`. It can be installed alongside Music, but is not an update to Music and test builds may require uninstalling the previous test copy. The main Music APK is published only with the permanent certificate.
 
 The previously published APKs used different debug certificates. Unless the exact private key used by the currently installed APK is retained, Android cannot replace it with a new certificate. Make a backup in Music before the one-time uninstall/reinstall, then restore it after installing the permanently signed APK.

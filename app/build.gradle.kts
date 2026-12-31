@@ -1,6 +1,7 @@
 @file:Suppress("UnstableApiUsage")
 
 val isFullBuild: Boolean by rootProject.extra
+val isMusicTestBuild = System.getenv("MUSIC_TEST_BUILD") == "true"
 
 plugins {
     id("com.android.application")
@@ -26,7 +27,8 @@ android {
         minSdk = 24
         targetSdk = 35
         versionCode = System.getenv("MUSIC_VERSION_CODE")?.toIntOrNull()?.coerceAtLeast(27) ?: 27
-        versionName = "0.5.11"
+        versionName = if (isMusicTestBuild) "0.5.12-test" else "0.5.12"
+        manifestPlaceholders["musicAppLabel"] = if (isMusicTestBuild) "Music Test" else "@string/app_name"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -37,7 +39,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = if (isMusicTestBuild) ".debug.test" else ".debug"
         }
     }
     flavorDimensions += "version"
@@ -172,4 +174,5 @@ dependencies {
     "fullImplementation"(libs.opencc4j)
 
     implementation(libs.timber)
+    testImplementation(libs.junit)
 }

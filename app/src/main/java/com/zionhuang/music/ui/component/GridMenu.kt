@@ -143,8 +143,9 @@ fun LazyGridScope.DownloadGridMenu(
         else -> {
             GridMenuItem(
                 icon = R.drawable.download,
-                title = R.string.action_download,
-                onClick = onDownload
+                title = R.string.download_in_official_music,
+                enabled = false,
+                onClick = {}
             )
         }
     }

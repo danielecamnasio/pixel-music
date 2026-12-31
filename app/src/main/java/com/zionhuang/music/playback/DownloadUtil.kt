@@ -14,6 +14,7 @@ import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadManager
 import androidx.media3.exoplayer.offline.DownloadNotificationHelper
 import com.zionhuang.innertube.YouTube
+import com.zionhuang.music.R
 import com.zionhuang.music.constants.AudioQuality
 import com.zionhuang.music.constants.AudioQualityKey
 import com.zionhuang.music.db.MusicDatabase
@@ -61,6 +62,14 @@ class DownloadUtil @Inject constructor(
 
         if (playerCache.isCached(mediaId, dataSpec.position, length)) {
             return@Factory dataSpec
+        }
+
+        if (OfficialMusicLink.track(mediaId) != null) {
+            throw PlaybackException(
+                context.getString(R.string.error_official_music_required),
+                null,
+                MusicService.ERROR_CODE_OFFICIAL_MUSIC_REQUIRED
+            )
         }
 
         songUrlCache[mediaId]?.takeIf { it.second < System.currentTimeMillis() }?.let {

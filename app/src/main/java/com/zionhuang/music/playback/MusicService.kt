@@ -306,15 +306,16 @@ class MusicService : MediaLibraryService(),
                     }
                 }
             }.onSuccess { queue ->
-                playQueue(
-                    queue = ListQueue(
-                        title = queue.title,
-                        items = queue.items.map { it.toMediaItem() },
-                        startIndex = queue.mediaItemIndex,
-                        position = queue.position
-                    ),
-                    playWhenReady = false
+                val restored = ListQueue(
+                    title = queue.title,
+                    items = queue.items.map { it.toMediaItem() },
+                    startIndex = queue.mediaItemIndex,
+                    position = queue.position
                 )
+                // The official service owns its own playback session/queue.
+                if (restored.officialMusicUrl == null) {
+                    playQueue(restored, playWhenReady = false)
+                }
             }
         }
 
@@ -381,7 +382,7 @@ class MusicService : MediaLibraryService(),
         } ?: return
         val duration = song?.song?.duration?.takeIf { it != -1 }
             ?: mediaMetadata.duration.takeIf { it != -1 }
-            ?: (playerResponse ?: YouTube.player(mediaId).getOrNull())?.videoDetails?.lengthSeconds?.toIntOrNull()
+            ?: playerResponse?.videoDetails?.lengthSeconds?.toIntOrNull()
             ?: -1
         database.query {
             if (song == null) insert(mediaMetadata.copy(duration = duration))
@@ -565,6 +566,12 @@ class MusicService : MediaLibraryService(),
 
     override fun onPlayerError(error: PlaybackException) {
         val httpStatus = error.remoteHttpStatus()
+        if (generateSequence<Throwable>(error) { it.cause }
+                .filterIsInstance<PlaybackException>()
+                .any { it.errorCode == ERROR_CODE_OFFICIAL_MUSIC_REQUIRED }) {
+            player.playWhenReady = false
+            return
+        }
         Timber.w("Playback failed: %s (HTTP status: %s)", error.errorCodeName, httpStatus ?: "none")
         // A rejected request or throttled service is not fixed by advancing through every song.
         if (httpStatus != null && (httpStatus in setOf(400, 401, 403, 429) || httpStatus >= 500)) {
@@ -613,6 +620,10 @@ class MusicService : MediaLibraryService(),
             ) {
                 scope.launch(Dispatchers.IO) { recoverSong(mediaId) }
                 return@Factory dataSpec
+            }
+
+            if (OfficialMusicLink.track(mediaId) != null) {
+                throw PlaybackException(getString(R.string.error_official_music_required), null, ERROR_CODE_OFFICIAL_MUSIC_REQUIRED)
             }
 
             songUrlCache[mediaId]?.takeIf { it.second > SystemClock.elapsedRealtime() }?.let {
@@ -790,6 +801,7 @@ class MusicService : MediaLibraryService(),
         const val CHANNEL_ID = "music_channel_01"
         const val NOTIFICATION_ID = 888
         const val ERROR_CODE_NO_STREAM = 1000001
+        const val ERROR_CODE_OFFICIAL_MUSIC_REQUIRED = 1000002
         const val CHUNK_LENGTH = 512 * 1024L
         const val PERSISTENT_QUEUE_FILE = "persistent_queue.data"
     }

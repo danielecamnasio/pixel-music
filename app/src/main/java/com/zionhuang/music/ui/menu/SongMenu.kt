@@ -204,8 +204,8 @@ fun SongMenu(
         )
     ) {
         GridMenuItem(
-            icon = R.drawable.radio,
-            title = R.string.start_radio
+            icon = R.drawable.play,
+            title = R.string.open_official_music
         ) {
             onDismiss()
             playerConnection.playQueue(YouTubeQueue.radio(song.toMediaMetadata()))

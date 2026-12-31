@@ -5,6 +5,7 @@ import com.zionhuang.innertube.YouTube
 import com.zionhuang.innertube.models.WatchEndpoint
 import com.zionhuang.music.extensions.toMediaItem
 import com.zionhuang.music.models.MediaMetadata
+import com.zionhuang.music.playback.OfficialMusicLink
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 
@@ -12,6 +13,8 @@ class YouTubeAlbumRadio(
     private var playlistId: String,
 ) : Queue {
     override val preloadItem: MediaMetadata? = null
+    override val officialMusicUrl: String?
+        get() = OfficialMusicLink.playlist(playlistId)
 
     private val endpoint: WatchEndpoint
         get() = WatchEndpoint(

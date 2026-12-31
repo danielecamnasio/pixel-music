@@ -5,6 +5,7 @@ import com.zionhuang.innertube.YouTube
 import com.zionhuang.innertube.models.WatchEndpoint
 import com.zionhuang.music.extensions.toMediaItem
 import com.zionhuang.music.models.MediaMetadata
+import com.zionhuang.music.playback.OfficialMusicLink
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 
@@ -13,6 +14,8 @@ class YouTubeQueue(
     override val preloadItem: MediaMetadata? = null,
 ) : Queue {
     private var continuation: String? = null
+    override val officialMusicUrl: String?
+        get() = OfficialMusicLink.from(endpoint.videoId ?: preloadItem?.id, endpoint.playlistId)
 
     override suspend fun getInitialStatus(): Queue.Status {
         val nextResult = withContext(IO) {

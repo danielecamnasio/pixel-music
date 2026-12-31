@@ -1,6 +1,7 @@
 package com.zionhuang.music.playback
 
 import android.content.Context
+import android.widget.Toast
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -10,6 +11,7 @@ import androidx.media3.common.Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM
 import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.STATE_ENDED
 import androidx.media3.common.Timeline
+import com.zionhuang.music.R
 import com.zionhuang.music.constants.TranslateLyricsKey
 import com.zionhuang.music.db.MusicDatabase
 import com.zionhuang.music.db.entities.LyricsEntity.Companion.LYRICS_NOT_FOUND
@@ -34,7 +36,7 @@ import kotlinx.coroutines.flow.stateIn
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PlayerConnection(
-    context: Context,
+    private val context: Context,
     binder: MusicBinder,
     val database: MusicDatabase,
     scope: CoroutineScope,
@@ -103,16 +105,46 @@ class PlayerConnection(
     }
 
     fun playQueue(queue: Queue) {
-        service.playQueue(queue)
+        val officialUrl = queue.officialMusicUrl
+        if (officialUrl != null) {
+            openOfficialMusic(officialUrl)
+        } else {
+            // Leave non-YouTube/local media to the native player.
+            service.playQueue(queue)
+        }
+    }
+
+    fun openOfficialTrack(mediaId: String?) {
+        val url = OfficialMusicLink.track(mediaId) ?: return
+        openOfficialMusic(url)
+    }
+
+    private fun openOfficialMusic(url: String) {
+        if (OfficialMusicLauncher.open(context, url)) {
+            // Do not display a misleading local playback state after handoff.
+            player.pause()
+            player.stop()
+            player.clearMediaItems()
+        } else {
+            Toast.makeText(context, R.string.official_music_open_failed, Toast.LENGTH_LONG).show()
+        }
     }
 
     fun playNext(item: MediaItem) = playNext(listOf(item))
     fun playNext(items: List<MediaItem>) {
+        if (items.any { OfficialMusicLink.track(it.mediaId) != null }) {
+            Toast.makeText(context, R.string.official_music_queue, Toast.LENGTH_LONG).show()
+            return
+        }
         service.playNext(items)
     }
 
     fun addToQueue(item: MediaItem) = addToQueue(listOf(item))
     fun addToQueue(items: List<MediaItem>) {
+        if (items.any { OfficialMusicLink.track(it.mediaId) != null }) {
+            Toast.makeText(context, R.string.official_music_queue, Toast.LENGTH_LONG).show()
+            return
+        }
         service.addToQueue(items)
     }
 

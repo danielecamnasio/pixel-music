@@ -6,6 +6,7 @@ import com.zionhuang.innertube.models.WatchEndpoint
 import com.zionhuang.music.db.entities.AlbumWithSongs
 import com.zionhuang.music.extensions.toMediaItem
 import com.zionhuang.music.models.MediaMetadata
+import com.zionhuang.music.playback.OfficialMusicLink
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 
@@ -14,6 +15,8 @@ class LocalAlbumRadio(
     private val startIndex: Int = 0,
 ) : Queue {
     override val preloadItem: MediaMetadata? = null
+    override val officialMusicUrl: String?
+        get() = OfficialMusicLink.track(albumWithSongs.songs.getOrNull(startIndex)?.id)
 
     private lateinit var playlistId: String
     private val endpoint: WatchEndpoint
