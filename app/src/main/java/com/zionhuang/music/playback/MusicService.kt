@@ -564,7 +564,13 @@ class MusicService : MediaLibraryService(),
     }
 
     override fun onPlayerError(error: PlaybackException) {
-        Timber.w("Playback failed: %s (%s)", error.errorCodeName, error.cause?.javaClass?.simpleName)
+        val httpStatus = error.remoteHttpStatus()
+        Timber.w("Playback failed: %s (HTTP status: %s)", error.errorCodeName, httpStatus ?: "none")
+        // A rejected request or throttled service is not fixed by advancing through every song.
+        if (httpStatus != null && (httpStatus in setOf(400, 401, 403, 429) || httpStatus >= 500)) {
+            player.playWhenReady = false
+            return
+        }
         if (dataStore.get(AutoSkipNextOnErrorKey, false) &&
             isInternetAvailable(this) &&
             player.hasNextMediaItem()
@@ -572,6 +578,8 @@ class MusicService : MediaLibraryService(),
             player.seekToNext()
             player.prepare()
             player.playWhenReady = true
+        } else {
+            player.playWhenReady = false
         }
     }
 

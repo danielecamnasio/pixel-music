@@ -24,26 +24,81 @@ jobs:
           java-version: '17'
           distribution: 'zulu'
           cache: 'gradle'
+
       - name: Verify response parser (offline fixtures)
         run: ./gradlew :innertube:test --tests com.zionhuang.innertube.PlayerResponseParsingTest --stacktrace
-      - name: Build FOSS debug APK
-        run: ./gradlew :app:assembleFossDebug --stacktrace
-      - name: Prepare APK
+
+      - name: Prepare permanent signing key
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.MUSIC_SIGNING_KEYSTORE_B64 }}
+          MUSIC_DEBUG_SIGNING_STORE_PASSWORD: ${{ secrets.MUSIC_SIGNING_STORE_PASSWORD }}
+          MUSIC_DEBUG_SIGNING_KEY_PASSWORD: ${{ secrets.MUSIC_SIGNING_KEY_PASSWORD }}
+          MUSIC_DEBUG_SIGNING_KEY_ALIAS: ${{ secrets.MUSIC_SIGNING_KEY_ALIAS }}
+          MUSIC_DEBUG_SIGNING_STORE_TYPE: ${{ secrets.MUSIC_SIGNING_STORE_TYPE }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ -z "$KEYSTORE_B64" || -z "$MUSIC_DEBUG_SIGNING_STORE_PASSWORD" ||
+                -z "$MUSIC_DEBUG_SIGNING_KEY_PASSWORD" || -z "$MUSIC_DEBUG_SIGNING_KEY_ALIAS" ||
+                -z "$MUSIC_DEBUG_SIGNING_STORE_TYPE" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Permanent signing is not configured. This run checks compilation only; no installable APK will be published."
+            exit 0
+          fi
+          umask 077
+          keystore="$RUNNER_TEMP/pixel-music-signing.keystore"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore"
+          cert="$RUNNER_TEMP/pixel-music-signing.cer"
+          keytool -exportcert -alias "$MUSIC_DEBUG_SIGNING_KEY_ALIAS"             -keystore "$keystore" -storetype "$MUSIC_DEBUG_SIGNING_STORE_TYPE"             -storepass:env MUSIC_DEBUG_SIGNING_STORE_PASSWORD -file "$cert"
+          echo "MUSIC_DEBUG_KEYSTORE_FILE=$keystore" >> "$GITHUB_ENV"
+          echo "cert_sha256=$(sha256sum "$cert" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build FOSS debug APK
+        env:
+          MUSIC_REQUIRE_STABLE_SIGNING: ${{ steps.signing.outputs.ready }}
+          MUSIC_DEBUG_SIGNING_STORE_PASSWORD: ${{ secrets.MUSIC_SIGNING_STORE_PASSWORD }}
+          MUSIC_DEBUG_SIGNING_KEY_PASSWORD: ${{ secrets.MUSIC_SIGNING_KEY_PASSWORD }}
+          MUSIC_DEBUG_SIGNING_KEY_ALIAS: ${{ secrets.MUSIC_SIGNING_KEY_ALIAS }}
+          MUSIC_DEBUG_SIGNING_STORE_TYPE: ${{ secrets.MUSIC_SIGNING_STORE_TYPE }}
+        shell: bash
+        run: |
+          export MUSIC_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
+          ./gradlew :app:assembleFossDebug --stacktrace
+
+      - name: Verify certificate and prepare APK
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          EXPECTED_CERT: ${{ steps.signing.outputs.cert_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/foss/debug/app-foss-debug.apk
+          verify_output="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk")"
+          actual="$(printf '%s\n' "$verify_output" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | tr '[:upper:]' '[:lower:]')"
+          [[ "$actual" == "$EXPECTED_CERT" ]] || { echo "::error::Unexpected APK signing certificate"; exit 1; }
+          echo "Verified certificate SHA-256: $actual"
           mkdir -p dist
-          cp app/build/outputs/apk/foss/debug/app-foss-debug.apk dist/Music-debug.apk
-          sha256sum dist/Music-debug.apk
-      - name: Upload Music APK
+          cp "$apk" dist/Music.apk
+          sha256sum dist/Music.apk
+
+      - name: Upload signed Music APK
+        if: steps.signing.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: Music-debug
-          path: dist/Music-debug.apk
+          name: Music
+          path: dist/Music.apk
           if-no-files-found: error
+
       - name: Upload database schema
         uses: actions/upload-artifact@v4
         with:
           name: Room-schema
           path: app/schemas/com.zionhuang.music.db.InternalDatabase/13.json
           if-no-files-found: warn
+
+      - name: Remove temporary signing files
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/pixel-music-signing.keystore" "$RUNNER_TEMP/pixel-music-signing.cer"

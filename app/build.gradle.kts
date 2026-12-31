@@ -25,8 +25,8 @@ android {
         applicationId = "com.danielecamnasio.pixelmusic"
         minSdk = 24
         targetSdk = 35
-        versionCode = 26
-        versionName = "0.5.10"
+        versionCode = System.getenv("MUSIC_VERSION_CODE")?.toIntOrNull()?.coerceAtLeast(27) ?: 27
+        versionName = "0.5.11"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -61,11 +61,15 @@ android {
     
     signingConfigs {
         getByName("debug") {
-            if (System.getenv("MUSIC_DEBUG_SIGNING_STORE_PASSWORD") != null) {
-                storeFile = file(System.getenv("MUSIC_DEBUG_KEYSTORE_FILE"))
-                storePassword = System.getenv("MUSIC_DEBUG_SIGNING_STORE_PASSWORD")
-                keyAlias = "debug"
-                keyPassword = System.getenv("MUSIC_DEBUG_SIGNING_KEY_PASSWORD")
+            val stableSigning = System.getenv("MUSIC_REQUIRE_STABLE_SIGNING") == "true"
+            val storePath = System.getenv("MUSIC_DEBUG_KEYSTORE_FILE")
+            if (stableSigning || storePath != null) {
+                storeFile = file(requireNotNull(storePath) { "Missing permanent signing keystore" })
+                require(storeFile!!.isFile) { "Permanent signing keystore does not exist" }
+                storeType = System.getenv("MUSIC_DEBUG_SIGNING_STORE_TYPE") ?: "PKCS12"
+                storePassword = requireNotNull(System.getenv("MUSIC_DEBUG_SIGNING_STORE_PASSWORD"))
+                keyAlias = requireNotNull(System.getenv("MUSIC_DEBUG_SIGNING_KEY_ALIAS"))
+                keyPassword = requireNotNull(System.getenv("MUSIC_DEBUG_SIGNING_KEY_PASSWORD"))
             }
         }
     }

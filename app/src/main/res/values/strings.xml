@@ -331,4 +331,5 @@
     <string name="error_stream_remote">Could not retrieve the stream from the service.</string>
     <string name="backup_contents_desc">Includes settings, playlists, cover images, and ordered song references. Audio files are not included.</string>
     <string name="restore_contents_desc">Restores playlists, their names, covers, and song references from a backup. Streams are resolved when played.</string>
+    <string name="error_stream_bad_request">The streaming service rejected the playback request.</string>
 </resources>

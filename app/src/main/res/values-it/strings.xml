@@ -287,4 +287,5 @@
     <string name="error_stream_remote">Impossibile ottenere il flusso dal servizio.</string>
     <string name="backup_contents_desc">Include impostazioni, playlist, copertine e riferimenti ai brani in ordine. I file audio non sono inclusi.</string>
     <string name="restore_contents_desc">Ripristina playlist, nomi, copertine e riferimenti ai brani dal backup. I flussi vengono risolti alla riproduzione.</string>
+    <string name="error_stream_bad_request">Il servizio di streaming ha rifiutato la richiesta di riproduzione.</string>
 </resources>

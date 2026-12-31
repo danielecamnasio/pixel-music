@@ -102,7 +102,10 @@ fun Thumbnail(
             error?.let { error ->
                 PlaybackError(
                     error = error,
-                    retry = playerConnection.player::prepare
+                    retry = {
+                        playerConnection.player.prepare()
+                        playerConnection.player.playWhenReady = true
+                    }
                 )
             }
         }

@@ -14,10 +14,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.PlaybackException
-import androidx.media3.datasource.HttpDataSource
 import com.zionhuang.music.R
 import com.zionhuang.music.playback.MusicService.Companion.ERROR_CODE_NO_STREAM
-import io.ktor.client.plugins.ResponseException
+import com.zionhuang.music.playback.remoteHttpStatus
 
 @Composable
 fun PlaybackError(
@@ -26,9 +25,7 @@ fun PlaybackError(
 ) {
     val causes = generateSequence<Throwable>(error) { it.cause }.toList()
     val detail = causes.filterIsInstance<PlaybackException>().last()
-    val httpStatus = causes.filterIsInstance<HttpDataSource.InvalidResponseCodeException>()
-        .firstOrNull()?.responseCode
-        ?: causes.filterIsInstance<ResponseException>().firstOrNull()?.response?.status?.value
+    val httpStatus = error.remoteHttpStatus()
     val errorType = causes.lastOrNull { it !is PlaybackException }?.javaClass?.simpleName
     val incompatibleResponse = causes.any {
         it.javaClass.simpleName in setOf(
@@ -37,6 +34,7 @@ fun PlaybackError(
         )
     }
     val message = when {
+        httpStatus == 400 -> stringResource(R.string.error_stream_bad_request)
         httpStatus == 401 || httpStatus == 403 -> stringResource(R.string.error_stream_access_denied)
         httpStatus == 429 || (httpStatus != null && httpStatus >= 500) -> stringResource(R.string.error_stream_server)
         incompatibleResponse -> stringResource(R.string.error_stream_response)
