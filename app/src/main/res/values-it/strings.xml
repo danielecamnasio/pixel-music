@@ -290,6 +290,8 @@
     <string name="error_stream_bad_request">Il servizio di streaming ha rifiutato la richiesta di riproduzione.</string>
     <string name="open_official_music">Apri in YouTube Music</string>
     <string name="error_official_music_required">Questo brano si riproduce con il player ufficiale di YouTube Music.</string>
+    <string name="embedded_music_title">YouTube</string>
+    <string name="embedded_music_back">Indietro</string>
     <string name="official_music_open_failed">Impossibile aprire YouTube Music.</string>
     <string name="download_in_official_music">Download in YouTube Music</string>
     <string name="official_music_queue">Gestisci la coda di riproduzione in YouTube Music. Puoi continuare a salvare i brani nelle playlist di Music.</string>

@@ -120,8 +120,8 @@ class PlayerConnection(
     }
 
     private fun openOfficialMusic(url: String) {
-        if (OfficialMusicLauncher.open(context, url)) {
-            // Do not display a misleading local playback state after handoff.
+        if (OfficialMusicPlayerActivity.open(context, url)) {
+            // Do not display a misleading local playback state while the official embedded player is open.
             player.pause()
             player.stop()
             player.clearMediaItems()

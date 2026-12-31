@@ -334,6 +334,8 @@
     <string name="error_stream_bad_request">The streaming service rejected the playback request.</string>
     <string name="open_official_music">Open in YouTube Music</string>
     <string name="error_official_music_required">This track is played in the official YouTube Music player.</string>
+    <string name="embedded_music_title">YouTube</string>
+    <string name="embedded_music_back">Back</string>
     <string name="official_music_open_failed">No app could open YouTube Music.</string>
     <string name="download_in_official_music">Downloads in YouTube Music</string>
     <string name="official_music_queue">Manage the playback queue in YouTube Music. You can still save tracks in your Music playlists.</string>
