@@ -44,7 +44,6 @@ import com.zionhuang.music.LocalDatabase
 import com.zionhuang.music.LocalPlayerConnection
 import com.zionhuang.music.R
 import com.zionhuang.music.constants.SuggestionItemHeight
-import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.models.toMediaMetadata
 import com.zionhuang.music.playback.queues.YouTubeQueue
 import com.zionhuang.music.ui.component.LocalMenuState
@@ -224,7 +223,7 @@ fun OnlineSearchScreen(
                         when (item) {
                             is SongItem -> {
                                 if (item.id == mediaMetadata?.id) {
-                                    playerConnection.player.togglePlayPause()
+                                    playerConnection.togglePlayPause()
                                 } else {
                                     playerConnection.playQueue(YouTubeQueue.radio(item.toMediaMetadata()))
                                     onDismiss()

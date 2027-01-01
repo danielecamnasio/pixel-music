@@ -298,4 +298,12 @@
     <string name="official_music_open_failed">Impossibile aprire il player online.</string>
     <string name="download_in_official_music">Download non disponibile</string>
     <string name="official_music_queue">La coda dei brani online è gestita dal player. Puoi comunque salvare i brani nelle playlist di Music.</string>
+    <string name="online_player_loading">Caricamento…</string>
+    <string name="online_player_error">Impossibile riprodurre il brano. Tocca play per riprovare.</string>
+    <string name="online_player_forbidden">Questo brano si può ascoltare solo su YouTube.</string>
+    <string name="online_player_pause">Pausa</string>
+    <string name="online_player_previous">Brano precedente</string>
+    <string name="online_player_next">Brano successivo</string>
+    <string name="online_player_close">Chiudi player</string>
+    <string name="online_player_replay">Riascolta</string>
 </resources>

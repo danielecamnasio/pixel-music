@@ -19,7 +19,9 @@ import com.zionhuang.music.extensions.currentMetadata
 import com.zionhuang.music.extensions.getCurrentQueueIndex
 import com.zionhuang.music.extensions.getQueueWindows
 import com.zionhuang.music.extensions.metadata
+import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.playback.MusicService.MusicBinder
+import com.zionhuang.music.playback.queues.ListQueue
 import com.zionhuang.music.playback.queues.Queue
 import com.zionhuang.music.utils.TranslationHelper
 import com.zionhuang.music.utils.dataStore
@@ -40,16 +42,21 @@ class PlayerConnection(
     binder: MusicBinder,
     val database: MusicDatabase,
     scope: CoroutineScope,
+    /** Streams online tracks; [player] only handles media that is not on YouTube. */
+    val onlinePlayer: OnlinePlayer,
 ) : Player.Listener {
     val service = binder.service
     val player = service.player
 
     val playbackState = MutableStateFlow(player.playbackState)
     private val playWhenReady = MutableStateFlow(player.playWhenReady)
-    val isPlaying = combine(playbackState, playWhenReady) { playbackState, playWhenReady ->
-        playWhenReady && playbackState != STATE_ENDED
-    }.stateIn(scope, SharingStarted.Lazily, player.playWhenReady && player.playbackState != STATE_ENDED)
-    val mediaMetadata = MutableStateFlow(player.currentMetadata)
+    val isPlaying = combine(playbackState, playWhenReady, onlinePlayer.state) { playbackState, playWhenReady, online ->
+        if (online.active) online.isPlaying else playWhenReady && playbackState != STATE_ENDED
+    }.stateIn(scope, SharingStarted.Lazily, onlinePlayer.state.value.isPlaying || player.playWhenReady && player.playbackState != STATE_ENDED)
+    private val localMetadata = MutableStateFlow(player.currentMetadata)
+    val mediaMetadata = combine(localMetadata, onlinePlayer.state) { local, online ->
+        if (online.active) online.track else local
+    }.stateIn(scope, SharingStarted.Eagerly, onlinePlayer.state.value.track ?: player.currentMetadata)
     val currentSong = mediaMetadata.flatMapLatest {
         database.song(it?.id)
     }
@@ -95,7 +102,7 @@ class PlayerConnection(
 
         playbackState.value = player.playbackState
         playWhenReady.value = player.playWhenReady
-        mediaMetadata.value = player.currentMetadata
+        localMetadata.value = player.currentMetadata
         queueTitle.value = service.queueTitle
         queueWindows.value = player.getQueueWindows()
         currentWindowIndex.value = player.getCurrentQueueIndex()
@@ -105,29 +112,27 @@ class PlayerConnection(
     }
 
     fun playQueue(queue: Queue) {
-        val officialUrl = queue.officialMusicUrl
-        if (officialUrl != null) {
-            openOfficialMusic(officialUrl)
+        if (queue.officialMusicUrl != null) {
+            // Two sources must never play at the same time.
+            player.pause()
+            player.stop()
+            player.clearMediaItems()
+            onlinePlayer.play(queue)
         } else {
             // Leave non-YouTube/local media to the native player.
+            onlinePlayer.close()
             service.playQueue(queue)
         }
     }
 
-    fun openOfficialTrack(mediaId: String?) {
-        val url = OfficialMusicLink.track(mediaId) ?: return
-        openOfficialMusic(url)
+    /** Plays or pauses whatever the bottom bar is showing. */
+    fun togglePlayPause() {
+        if (onlinePlayer.state.value.active) onlinePlayer.togglePlayPause() else player.togglePlayPause()
     }
 
-    private fun openOfficialMusic(url: String) {
-        if (OfficialMusicPlayerActivity.open(context, url)) {
-            // Do not display a misleading local playback state while the official embedded player is open.
-            player.pause()
-            player.stop()
-            player.clearMediaItems()
-        } else {
-            Toast.makeText(context, R.string.official_music_open_failed, Toast.LENGTH_LONG).show()
-        }
+    /** Moves the current item of the native player to the online one. */
+    fun playCurrentOnline() {
+        playQueue(ListQueue(items = listOf(player.currentMediaItem ?: return)))
     }
 
     fun playNext(item: MediaItem) = playNext(listOf(item))
@@ -175,10 +180,12 @@ class PlayerConnection(
 
     override fun onPlayWhenReadyChanged(newPlayWhenReady: Boolean, reason: Int) {
         playWhenReady.value = newPlayWhenReady
+        // Local media may also be started from a notification, a headset or Android Auto.
+        if (newPlayWhenReady) onlinePlayer.close()
     }
 
     override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
-        mediaMetadata.value = mediaItem?.metadata
+        localMetadata.value = mediaItem?.metadata
         currentMediaItemIndex.value = player.currentMediaItemIndex
         currentWindowIndex.value = player.getCurrentQueueIndex()
         updateCanSkipPreviousAndNext()

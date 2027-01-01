@@ -54,7 +54,6 @@ import com.zionhuang.music.constants.SongSortDescendingKey
 import com.zionhuang.music.constants.SongSortType
 import com.zionhuang.music.constants.SongSortTypeKey
 import com.zionhuang.music.extensions.toMediaItem
-import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.playback.queues.ListQueue
 import com.zionhuang.music.ui.component.ChipsRow
 import com.zionhuang.music.ui.component.EmptyPlaceholder
@@ -245,7 +244,7 @@ fun LibrarySongsScreen(
                                     if (inSelectMode) {
                                         onCheckedChange(song.id !in selection)
                                     } else if (song.id == mediaMetadata?.id) {
-                                        playerConnection.player.togglePlayPause()
+                                        playerConnection.togglePlayPause()
                                     } else {
                                         playerConnection.playQueue(
                                             ListQueue(
