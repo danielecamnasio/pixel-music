@@ -30,6 +30,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -92,6 +93,8 @@ fun OnlinePlayerBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(videoHeight)
+                // A WebView otherwise paints its background over the whole screen.
+                .clipToBounds()
         )
         LinearProgressIndicator(
             progress = {
