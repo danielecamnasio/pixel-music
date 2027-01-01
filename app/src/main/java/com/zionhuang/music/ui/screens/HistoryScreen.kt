@@ -61,7 +61,6 @@ import com.zionhuang.music.LocalPlayerConnection
 import com.zionhuang.music.R
 import com.zionhuang.music.db.entities.EventWithSong
 import com.zionhuang.music.extensions.toMediaItem
-import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.models.toMediaMetadata
 import com.zionhuang.music.playback.queues.ListQueue
 import com.zionhuang.music.playback.queues.YouTubeQueue
@@ -230,7 +229,7 @@ fun HistoryScreen(
                                     if (inSelectMode) {
                                         onCheckedChange(event.event.id !in selection)
                                     } else if (event.song.id == mediaMetadata?.id) {
-                                        playerConnection.player.togglePlayPause()
+                                        playerConnection.togglePlayPause()
                                     } else {
                                         playerConnection.playQueue(
                                             YouTubeQueue.radio(event.song.toMediaMetadata())

@@ -53,7 +53,6 @@ import com.zionhuang.music.constants.ArtistSongSortTypeKey
 import com.zionhuang.music.constants.CONTENT_TYPE_HEADER
 import com.zionhuang.music.db.entities.Song
 import com.zionhuang.music.extensions.toMediaItem
-import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.playback.queues.ListQueue
 import com.zionhuang.music.ui.component.HideOnScrollFAB
 import com.zionhuang.music.ui.component.IconButton
@@ -204,7 +203,7 @@ fun ArtistSongsScreen(
                             if (inSelectMode) {
                                 onCheckedChange(song.id !in selection)
                             } else if (song.id == mediaMetadata?.id) {
-                                playerConnection.player.togglePlayPause()
+                                playerConnection.togglePlayPause()
                             } else {
                                 playerConnection.playQueue(
                                     ListQueue(

@@ -2,11 +2,9 @@ package com.zionhuang.music.playback
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
-import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -19,12 +17,10 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.zionhuang.music.MainActivity
 import com.zionhuang.music.R
 
 /**
@@ -38,6 +34,7 @@ class OfficialMusicPlayerActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private var musicUrl: String? = null
     private var firstResume = true
+    private var startSeconds = 0L
     private var fullscreenView: View? = null
     private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
 
@@ -50,6 +47,7 @@ class OfficialMusicPlayerActivity : ComponentActivity() {
             return
         }
         musicUrl = url
+        startSeconds = intent.getLongExtra(EXTRA_START_SECONDS, 0)
         firstResume = savedInstanceState == null
 
         root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
@@ -94,7 +92,7 @@ class OfficialMusicPlayerActivity : ComponentActivity() {
                     // Embedded links explicitly selected by the user go to the
                     // official YouTube app or a browser, not to an arbitrary WebView page.
                     if (request.hasGesture() && (uri.scheme == "https" || uri.scheme == "http")) {
-                        openExternal(uri)
+                        OfficialMusicLauncher.openExternal(this@OfficialMusicPlayerActivity, uri)
                     }
                     return true
                 }
@@ -135,7 +133,7 @@ class OfficialMusicPlayerActivity : ComponentActivity() {
         super.onResume()
         if (!::webView.isInitialized) return
         webView.onResume()
-        val destination = musicUrl?.let { OfficialMusicLink.embed(it, firstResume) } ?: return
+        val destination = musicUrl?.let { OfficialMusicLink.embed(it, firstResume, if (firstResume) startSeconds else 0) } ?: return
         firstResume = false
         // Identify the actual embedding Android application to YouTube.
         webView.loadUrl(destination, mapOf("Referer" to "https://$packageName"))
@@ -171,42 +169,18 @@ class OfficialMusicPlayerActivity : ComponentActivity() {
         callback?.onCustomViewHidden()
     }
 
-    private fun openExternal(uri: Uri) {
-        val viewIntent = Intent(Intent.ACTION_VIEW, uri)
-        val isYouTube = uri.host in setOf("www.youtube.com", "youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be")
-        val candidates = buildList {
-            if (isYouTube) {
-                val pkg = if (uri.host == "music.youtube.com") "com.google.android.apps.youtube.music" else "com.google.android.youtube"
-                add(Intent(viewIntent).setPackage(pkg))
-            }
-            add(Intent.createChooser(viewIntent, null).putExtra(
-                Intent.EXTRA_EXCLUDE_COMPONENTS,
-                arrayOf(ComponentName(this@OfficialMusicPlayerActivity, MainActivity::class.java))
-            ))
-        }
-        for (candidate in candidates) {
-            try {
-                startActivity(candidate)
-                return
-            } catch (_: ActivityNotFoundException) {
-                // Try the next official destination.
-            } catch (_: SecurityException) {
-                // Try the next official destination.
-            }
-        }
-        Toast.makeText(this, R.string.official_music_open_failed, Toast.LENGTH_LONG).show()
-    }
-
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
 
     companion object {
         private const val EXTRA_MUSIC_URL = "official_music_url"
+        private const val EXTRA_START_SECONDS = "start_seconds"
 
-        fun open(context: Context, url: String): Boolean {
+        fun open(context: Context, url: String, startSeconds: Long = 0): Boolean {
             if (OfficialMusicLink.embed(url) == null) return false
             return try {
                 val intent = Intent(context, OfficialMusicPlayerActivity::class.java)
                     .putExtra(EXTRA_MUSIC_URL, url)
+                    .putExtra(EXTRA_START_SECONDS, startSeconds)
                 if (context !is android.app.Activity) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 context.startActivity(intent)
                 true

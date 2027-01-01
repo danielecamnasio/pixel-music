@@ -80,7 +80,6 @@ import com.zionhuang.music.R
 import com.zionhuang.music.constants.AlbumThumbnailSize
 import com.zionhuang.music.constants.ThumbnailCornerRadius
 import com.zionhuang.music.db.entities.Album
-import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.playback.ExoDownloadService
 import com.zionhuang.music.playback.queues.LocalAlbumRadio
 import com.zionhuang.music.ui.component.AutoResizeText
@@ -425,7 +424,7 @@ fun AlbumScreen(
                                 if (inSelectMode) {
                                     onCheckedChange(index !in selection)
                                 } else if (song.id == mediaMetadata?.id) {
-                                    playerConnection.player.togglePlayPause()
+                                    playerConnection.togglePlayPause()
                                 } else {
                                     playerConnection.playQueue(
                                         LocalAlbumRadio(albumWithSongs, startIndex = index)

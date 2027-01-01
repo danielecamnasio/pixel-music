@@ -108,7 +108,7 @@ fun Thumbnail(
                         playerConnection.player.playWhenReady = true
                     },
                     openOfficialMusic = if (OfficialMusicLink.track(mediaMetadata?.id) != null) {
-                        { playerConnection.openOfficialTrack(mediaMetadata?.id) }
+                        playerConnection::playCurrentOnline
                     } else null
                 )
             }

@@ -342,4 +342,12 @@
     <string name="official_music_open_failed">Could not open the online player.</string>
     <string name="download_in_official_music">Download unavailable</string>
     <string name="official_music_queue">The online player manages its own playback queue. You can still save tracks in your Music playlists.</string>
+    <string name="online_player_loading">Loading…</string>
+    <string name="online_player_error">Could not play this track. Tap play to retry.</string>
+    <string name="online_player_forbidden">This track can only be played on YouTube.</string>
+    <string name="online_player_pause">Pause</string>
+    <string name="online_player_previous">Previous track</string>
+    <string name="online_player_next">Next track</string>
+    <string name="online_player_close">Close player</string>
+    <string name="online_player_replay">Play again</string>
 </resources>

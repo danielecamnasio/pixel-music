@@ -1,5 +1,9 @@
 package com.zionhuang.music
 
+import com.zionhuang.music.ui.player.onlineVideoHeight
+import com.zionhuang.music.ui.player.OnlinePlayerBar
+import com.zionhuang.music.playback.OnlinePlayer
+import androidx.activity.viewModels
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
@@ -167,11 +171,13 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var downloadUtil: DownloadUtil
 
+    private val onlinePlayer: OnlinePlayer by viewModels()
+
     private var playerConnection by mutableStateOf<PlayerConnection?>(null)
     private val serviceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
             if (service is MusicBinder) {
-                playerConnection = PlayerConnection(this@MainActivity, service, database, lifecycleScope)
+                playerConnection = PlayerConnection(this@MainActivity, service, database, lifecycleScope, onlinePlayer)
             }
         }
 
@@ -185,11 +191,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        onlinePlayer.onVisible()
         startService(Intent(this, MusicService::class.java))
         bindService(Intent(this, MusicService::class.java), serviceConnection, Context.BIND_AUTO_CREATE)
     }
 
     override fun onStop() {
+        onlinePlayer.onHidden(recreating = isChangingConfigurations)
         unbindService(serviceConnection)
         super.onStop()
     }
@@ -366,10 +374,22 @@ class MainActivity : ComponentActivity() {
                         expandedBound = maxHeight,
                     )
 
-                    val playerAwareWindowInsets = remember(bottomInset, shouldShowNavigationBar, playerBottomSheetState.isDismissed) {
+                    val onlineState by onlinePlayer.state.collectAsState()
+                    val onlineVideoHeight = onlineVideoHeight(maxWidth)
+                    val playerBarHeight = when {
+                        onlineState.active -> onlineVideoHeight + MiniPlayerHeight
+                        !playerBottomSheetState.isDismissed -> MiniPlayerHeight
+                        else -> 0.dp
+                    }
+                    LaunchedEffect(onlineState.active, playerBottomSheetState) {
+                        // Only one bar at a time.
+                        if (onlineState.active) playerBottomSheetState.dismiss()
+                    }
+
+                    val playerAwareWindowInsets = remember(bottomInset, shouldShowNavigationBar, playerBarHeight) {
                         var bottom = bottomInset
                         if (shouldShowNavigationBar) bottom += NavigationBarHeight
-                        if (!playerBottomSheetState.isDismissed) bottom += MiniPlayerHeight
+                        bottom += playerBarHeight
                         windowsInsets
                             .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
                             .add(WindowInsets(top = AppBarHeight, bottom = bottom))
@@ -662,7 +682,7 @@ class MainActivity : ComponentActivity() {
                                     label = "",
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .padding(bottom = if (!playerBottomSheetState.isDismissed) MiniPlayerHeight else 0.dp)
+                                        .padding(bottom = playerBarHeight)
                                         .navigationBarsPadding()
                                 ) { searchSource ->
                                     when (searchSource) {
@@ -695,6 +715,16 @@ class MainActivity : ComponentActivity() {
                             state = playerBottomSheetState,
                             navController = navController
                         )
+
+                        if (onlineState.active) {
+                            OnlinePlayerBar(
+                                player = onlinePlayer,
+                                videoHeight = onlineVideoHeight,
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .padding(bottom = bottomInset + navigationBarHeight)
+                            )
+                        }
 
                         NavigationBar(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,

@@ -104,7 +104,6 @@ import com.zionhuang.music.db.entities.PlaylistSong
 import com.zionhuang.music.db.entities.PlaylistSongMap
 import com.zionhuang.music.extensions.move
 import com.zionhuang.music.extensions.toMediaItem
-import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.models.toMediaMetadata
 import com.zionhuang.music.playback.ExoDownloadService
 import com.zionhuang.music.playback.queues.ListQueue
@@ -475,7 +474,7 @@ fun LocalPlaylistScreen(
                                         if (inSelectMode) {
                                             onCheckedChange(song.map.id !in selection)
                                         } else if (song.song.id == mediaMetadata?.id) {
-                                            playerConnection.player.togglePlayPause()
+                                            playerConnection.togglePlayPause()
                                         } else {
                                             playerConnection.playQueue(
                                                 ListQueue(

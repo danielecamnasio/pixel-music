@@ -70,7 +70,6 @@ import com.zionhuang.music.db.entities.Artist
 import com.zionhuang.music.db.entities.LocalItem
 import com.zionhuang.music.db.entities.Playlist
 import com.zionhuang.music.db.entities.Song
-import com.zionhuang.music.extensions.togglePlayPause
 import com.zionhuang.music.models.toMediaMetadata
 import com.zionhuang.music.playback.queues.YouTubeQueue
 import com.zionhuang.music.ui.component.AlbumGridItem
@@ -143,7 +142,7 @@ fun HomeScreen(
                     .combinedClickable(
                         onClick = {
                             if (it.id == mediaMetadata?.id) {
-                                playerConnection.player.togglePlayPause()
+                                playerConnection.togglePlayPause()
                             } else {
                                 playerConnection.playQueue(
                                     YouTubeQueue.radio(it.toMediaMetadata()),
@@ -347,7 +346,7 @@ fun HomeScreen(
                                     .combinedClickable(
                                         onClick = {
                                             if (song!!.id == mediaMetadata?.id) {
-                                                playerConnection.player.togglePlayPause()
+                                                playerConnection.togglePlayPause()
                                             } else {
                                                 playerConnection.playQueue(YouTubeQueue.radio(song!!.toMediaMetadata()))
                                             }
@@ -408,7 +407,7 @@ fun HomeScreen(
                                     .combinedClickable(
                                         onClick = {
                                             if (song!!.id == mediaMetadata?.id) {
-                                                playerConnection.player.togglePlayPause()
+                                                playerConnection.togglePlayPause()
                                             } else {
                                                 playerConnection.playQueue(YouTubeQueue.radio(song!!.toMediaMetadata()))
                                             }
