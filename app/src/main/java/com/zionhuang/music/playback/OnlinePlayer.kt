@@ -64,6 +64,7 @@ class OnlinePlayer(application: Application) : AndroidViewModel(application) {
 
     private var webView: WebView? = null
     private var pageReady = false
+    private var scriptFailed = false
     private var inBackground = false
     private var token = 0
 
@@ -202,6 +203,11 @@ class OnlinePlayer(application: Application) : AndroidViewModel(application) {
         token++
         val current = _state.value
         val track = current.track ?: return
+        if (scriptFailed) {
+            // Without its script the page cannot play anything: reload it, then load the track.
+            webView?.let(::loadPage)
+            return
+        }
         val script = OnlinePlayerPage.load(
             videoId = track.id,
             startSeconds = current.positionMs / 1000,
@@ -250,6 +256,7 @@ class OnlinePlayer(application: Application) : AndroidViewModel(application) {
 
     private fun loadPage(view: WebView) {
         pageReady = false
+        scriptFailed = false
         // The base URL identifies the embedding Android application to YouTube, as it requires.
         view.loadDataWithBaseURL(
             "https://${view.context.packageName}", OnlinePlayerPage.html, "text/html", "utf-8", null
@@ -297,6 +304,7 @@ class OnlinePlayer(application: Application) : AndroidViewModel(application) {
         /** The player script could not be loaded, whichever track was requested. */
         @JavascriptInterface
         fun onScriptError() = post(null) {
+            scriptFailed = true
             _state.update { it.copy(isPlaying = false, error = ERROR_SCRIPT) }
         }
 
